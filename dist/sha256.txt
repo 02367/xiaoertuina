@@ -1,0 +1,3 @@
+07858bbeedd0c8aabb8ab1ef376fd0123da382bf115759155cafa59561bf3fce  dist/xiaoertuina.apk
+9fdaa4e6b08f3f7609f54ef3a2f2d4c1c422983504c7c8808f3ba8a1a4a2eb9b  app/src/main/assets/index.html
+9fdaa4e6b08f3f7609f54ef3a2f2d4c1c422983504c7c8808f3ba8a1a4a2eb9b  -

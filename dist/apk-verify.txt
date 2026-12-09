@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=CN, O=Personal Study App, CN=XiaoErTuiNa Personal Debug
+Signer #1 certificate SHA-256 digest: 1ac5fafdacfdb5b7e3a7c7a3552466b43b3c04ea6287423b9c579061062605e6
+Signer #1 certificate SHA-1 digest: 9d041beb55def41111cd0b728c6fc5da916b3c49
+Signer #1 certificate MD5 digest: 30a16f09f084a92759e6a3b498ea879d
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 3c87ff446d93bbd14cae3be3a95d3d9fd74ad9b4cb7722c930bdb39c4a49691f
+Signer #1 public key SHA-1 digest: eebf587dc60a7286f04b1b49e6709c867de61190
+Signer #1 public key MD5 digest: d27b7f89db90c087531477693e3d174f
