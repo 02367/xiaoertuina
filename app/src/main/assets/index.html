@@ -1,0 +1,4359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF4E8">
+<title>小儿推拿 · 实操考点复习</title>
+<style>
+:root{
+  --bg:#FAF4E8;
+  --paper:#FFFDF8;
+  --ink:#3B2E25;
+  --muted:#7C6A58;
+  --brown:#8A5A38;
+  --brown-d:#5E3D24;
+  --brown-l:#C9A07A;
+  --red:#B23A2E;
+  --line:#E8DAC4;
+  --gold:#C9A063;
+  --shadow:0 1px 2px rgba(94,61,36,.05), 0 8px 24px rgba(94,61,36,.05);
+  --r:14px;
+  --topbar:56px;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+  --kai:"Kaiti SC","STKaiti","KaiTi","楷体",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 12% -6%, #F3E8D5 0, rgba(243,232,213,0) 42%),
+    radial-gradient(circle at 100% 0, #F7EFE0 0, rgba(247,239,224,0) 34%);
+  background-attachment:fixed;
+}
+button{font-family:inherit}
+button:focus-visible, input:focus-visible, summary:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+.app{
+  max-width:560px;
+  margin:0 auto;
+  min-height:100dvh;
+  padding-bottom:calc(34px + env(safe-area-inset-bottom));
+  position:relative;
+}
+.topbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;gap:4px;
+  min-height:var(--topbar);
+  padding:0 8px;
+  padding-top:env(safe-area-inset-top);
+  background:rgba(250,244,232,.94);
+  -webkit-backdrop-filter:blur(11px);
+  backdrop-filter:blur(11px);
+  border-bottom:1px solid var(--line);
+}
+.icon-btn{
+  width:44px;height:44px;flex:0 0 44px;
+  border:0;background:transparent;border-radius:10px;
+  display:grid;place-items:center;
+  color:var(--brown-d);font-size:22px;cursor:pointer;
+}
+.icon-btn:active{background:#F0E4D2}
+.icon-btn.hide-vis{visibility:hidden}
+.topbar-title{
+  flex:1;text-align:center;
+  font-family:var(--serif);font-size:17px;font-weight:700;
+  letter-spacing:1px;color:var(--brown-d);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.spacer{width:44px;flex:0 0 44px}
+main{display:block}
+.view{display:none;padding:0 16px}
+.view.active{display:block}
+
+/* ---------- 首页 ---------- */
+.hero{padding:26px 4px 14px;position:relative}
+.hero h1{
+  margin:0;
+  font-family:var(--serif);
+  font-size:28px;line-height:1.35;letter-spacing:3px;
+  color:var(--brown-d);
+}
+.hero-sub{
+  margin:6px 0 0;font-size:13px;letter-spacing:4px;color:var(--brown);
+}
+.hero-note{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.seal{
+  position:absolute;top:26px;right:2px;
+  width:46px;height:46px;border:1.5px solid var(--red);border-radius:8px;
+  color:var(--red);font-family:var(--serif);font-size:15px;font-weight:700;
+  display:grid;place-items:center;text-align:center;line-height:1.15;
+  transform:rotate(3deg);opacity:.85;
+  letter-spacing:1px;
+}
+.seal span{display:block}
+.nav-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.nav-card{
+  display:flex;align-items:center;gap:14px;
+  width:100%;padding:15px 14px;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);
+  text-align:left;color:var(--ink);cursor:pointer;
+  transition:transform .12s ease, border-color .12s ease;
+}
+.nav-card:active{transform:scale(.988);border-color:var(--brown-l)}
+.nav-icon{
+  flex:0 0 44px;width:44px;height:44px;border-radius:11px;
+  background:#F3E6D2;border:1px solid #E7D4B8;
+  display:grid;place-items:center;
+  font-family:var(--serif);font-size:20px;font-weight:700;color:var(--brown-d);
+}
+.nav-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.nav-text strong{font-size:16px;letter-spacing:.5px}
+.nav-text small{margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.chev{color:var(--brown-l);font-size:22px;line-height:1}
+.stats-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin-top:18px;padding:14px 0;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  text-align:center;box-shadow:var(--shadow);
+}
+.stats-strip > div{position:relative}
+.stats-strip > div + div::before{
+  content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--line);
+}
+.stats-strip strong{
+  display:block;font-family:var(--serif);font-size:22px;color:var(--brown-d);line-height:1.3;
+}
+.stats-strip span{font-size:12px;color:var(--muted)}
+.footnote{margin:18px 4px 0;font-size:12px;color:#7A6652;line-height:1.7;text-align:center}
+
+/* ---------- 通用 ---------- */
+.panel{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;box-shadow:var(--shadow);
+}
+.panel + .panel{margin-top:12px}
+.section-title{
+  margin:22px 2px 10px;font-family:var(--serif);font-size:18px;letter-spacing:1.5px;
+  color:var(--brown-d);display:flex;align-items:center;gap:8px;
+}
+.section-title::before{content:"";width:4px;height:17px;border-radius:2px;background:var(--red)}
+.section-sub{margin:-4px 2px 10px;font-size:12.5px;color:var(--muted)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:10px 20px;border-radius:12px;border:1px solid transparent;
+  background:var(--brown);color:#fff;font-size:16px;font-weight:600;cursor:pointer;
+  transition:transform .12s ease, background .12s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.block{width:100%}
+.btn.ghost{background:var(--paper);color:var(--brown-d);border-color:var(--brown-l)}
+.btn.danger{background:transparent;color:var(--red);border-color:#E7C7C0}
+.btn.small{min-height:40px;padding:6px 14px;font-size:14px;border-radius:10px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tag{
+  display:inline-flex;align-items:center;min-height:22px;padding:0 8px;
+  border-radius:6px;background:#F2E6D3;border:1px solid #E6D3B6;
+  font-size:11.5px;color:var(--brown-d);letter-spacing:.5px;white-space:nowrap;
+}
+.tag.red{background:#F8E1DB;border-color:#ECC6BC;color:var(--red)}
+.tag.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.hl{color:var(--red);font-weight:700;background:linear-gradient(transparent 64%, #F7DDD6 64%);padding:0 1px}
+.muted{color:var(--muted)}
+
+/* ---------- 考点速记 ---------- */
+.toolbar{
+  position:sticky;top:calc(var(--topbar) + env(safe-area-inset-top));z-index:20;
+  margin:0 -16px;padding:10px 16px 8px;
+  background:rgba(250,244,232,.96);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(232,218,196,.7);
+}
+.search-box{position:relative}
+.search-input{
+  width:100%;height:46px;padding:0 40px 0 40px;
+  border:1px solid var(--line);border-radius:12px;background:var(--paper);
+  font-size:16px;color:var(--ink);font-family:inherit;
+}
+.search-input::placeholder{color:#A99884}
+.search-input:focus{border-color:var(--brown-l);outline:none;box-shadow:0 0 0 3px rgba(201,160,122,.18)}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--brown-l);font-size:15px;pointer-events:none}
+.search-clear{
+  position:absolute;right:6px;top:5px;width:36px;height:36px;border:0;border-radius:50%;
+  background:transparent;color:var(--muted);font-size:18px;cursor:pointer;
+}
+.count-line{margin:8px 2px 2px;font-size:12.5px;color:var(--muted)}
+.count-line b{color:var(--brown-d)}
+.group{margin-top:10px}
+.group-head{
+  display:flex;align-items:center;gap:10px;width:100%;
+  padding:13px 14px;background:var(--paper);
+  border:1px solid var(--line);border-radius:12px;
+  color:var(--brown-d);cursor:pointer;text-align:left;box-shadow:var(--shadow);
+}
+.group-head:active{background:#FBF5E9}
+.g-name{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:1px}
+.g-desc{font-size:11.5px;color:var(--muted);margin-left:auto;letter-spacing:.5px}
+.g-count{
+  min-width:24px;height:22px;padding:0 7px;border-radius:11px;
+  background:#F2E6D3;color:var(--brown);font-size:12px;display:grid;place-items:center;
+}
+.chevron{color:var(--brown-l);font-size:18px;line-height:1;transition:transform .18s ease}
+.group-head[aria-expanded="true"] .chevron,
+.card-head[aria-expanded="true"] .chevron{transform:rotate(90deg)}
+.group-body{margin-top:8px}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  margin-bottom:8px;overflow:hidden;
+}
+.card-head{
+  display:flex;align-items:center;gap:8px;width:100%;
+  padding:12px 14px;border:0;background:transparent;
+  font:inherit;color:var(--ink);cursor:pointer;text-align:left;
+}
+.card-name{font-weight:600;font-size:15.5px;letter-spacing:.5px}
+.card-alias{font-size:11.5px;color:var(--muted)}
+.card-head .chevron{margin-left:auto}
+.card-body{padding:0 14px 14px;border-top:1px dashed var(--line)}
+.field{margin-top:12px}
+.field-label{
+  display:inline-block;padding:1px 8px;margin-bottom:4px;
+  border:1px solid #E4D2B8;background:#F7EEDD;border-radius:6px;
+  color:var(--brown);font-size:11.5px;letter-spacing:1px;
+}
+.field p{margin:0;font-size:15px;line-height:1.82;word-break:break-word}
+.exam-block{
+  margin-top:14px;padding:10px 12px;
+  background:#FBF1E7;border-left:3px solid var(--red);border-radius:0 10px 10px 0;
+}
+.exam-block .field-label{background:#F7DDD6;border-color:#EAC2B7;color:var(--red)}
+.exam-block ul{margin:4px 0 0;padding-left:18px}
+.exam-block li{font-size:14.5px;line-height:1.75;margin:3px 0}
+.note-block{
+  margin-top:12px;padding:10px 12px;
+  background:#FBF6E9;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;
+}
+.note-block .field-label{background:#F5E9CE;border-color:#E8D6AC;color:#8A6A2F}
+.note-block p{margin:0;font-size:13.5px;line-height:1.75;color:#6E5C46}
+.steps{margin:8px 0 0;padding:0;list-style:none;counter-reset:step}
+.steps li{position:relative;padding-left:26px;margin:6px 0;font-size:14.5px;line-height:1.78}
+.steps li::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;
+  background:#F0E2CC;color:var(--brown-d);font-size:11px;font-weight:700;
+  display:grid;place-items:center;
+}
+.empty{
+  padding:46px 20px;text-align:center;color:var(--muted);
+  background:var(--paper);border:1px dashed var(--line);border-radius:var(--r);
+  margin-top:16px;font-size:14px;line-height:1.9;
+}
+.empty .empty-mark{
+  display:block;width:54px;height:54px;margin:0 auto 12px;border-radius:50%;
+  background:#F4E8D4;color:var(--brown);font-family:var(--serif);font-size:24px;
+  line-height:54px;
+}
+
+/* ---------- 补泻速查 ---------- */
+.chip-row{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;-webkit-overflow-scrolling:touch}
+.chip{
+  flex:0 0 auto;min-height:42px;padding:6px 14px;border-radius:21px;
+  border:1px solid var(--line);background:var(--paper);color:var(--brown-d);
+  font-size:13px;cursor:pointer;
+}
+.chip:active{background:#F5EAD8}
+.table-wrap{
+  margin-top:8px;overflow:auto;max-height:70vh;
+  border:1px solid var(--line);border-radius:12px;background:var(--paper);
+  -webkit-overflow-scrolling:touch;
+}
+table.compare{
+  border-collapse:separate;border-spacing:0;width:100%;
+  font-size:13px;line-height:1.62;min-width:660px;
+}
+table.compare th,table.compare td{
+  padding:10px 11px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  vertical-align:top;text-align:left;
+}
+table.compare thead th{
+  position:sticky;top:0;z-index:3;background:#F2E5CF;color:var(--brown-d);
+  font-weight:700;white-space:nowrap;font-size:12.5px;
+}
+table.compare tbody th,table.compare tbody td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--paper);
+  color:var(--brown-d);font-weight:700;white-space:nowrap;
+}
+table.compare thead th:first-child{z-index:4}
+table.compare tbody tr:nth-child(even) td{background:#FCF7ED}
+table.compare tbody tr:nth-child(even) td:first-child{background:#FCF7ED}
+table.compare td.bu{color:#3F6B4F}
+table.compare td.xie{color:var(--red)}
+.table-hint{margin:8px 2px 0;font-size:12px;color:var(--muted)}
+.legend{display:flex;gap:14px;margin:10px 2px 0;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:1px}
+.legend .l-bu{background:#7FA087}
+.legend .l-xie{background:#C97A6C}
+.remember{
+  margin-top:14px;padding:14px 16px;border-radius:12px;
+  background:#F6EDDD;border:1px solid #E8D6B8;font-size:14px;line-height:1.85;
+}
+.remember b{color:var(--brown-d)}
+
+/* ---------- 考试 ---------- */
+.exam-progress{height:6px;background:#EEE1CC;border-radius:99px;overflow:hidden;margin:14px 0 10px}
+.exam-progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brown-l),var(--brown));transition:width .2s ease}
+.exam-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.exam-meta .strong{color:var(--brown-d);font-weight:700}
+.q-stem{
+  margin:14px 2px 16px;font-size:17px;line-height:1.75;font-weight:600;
+  color:var(--ink);letter-spacing:.2px;
+}
+.options{margin-top:4px}
+.option{
+  display:flex;gap:11px;align-items:flex-start;width:100%;
+  min-height:52px;padding:13px 14px;margin-bottom:10px;
+  border:1px solid var(--line);border-radius:12px;background:var(--paper);
+  color:var(--ink);font:inherit;font-size:15.5px;line-height:1.65;text-align:left;cursor:pointer;
+  transition:background .12s ease, border-color .12s ease;
+}
+.option:active{background:#FBF4E7}
+.opt-key{
+  flex:0 0 26px;width:26px;height:26px;margin-top:1px;border-radius:50%;
+  border:1px solid var(--brown-l);color:var(--brown);font-size:12.5px;font-weight:700;
+  display:grid;place-items:center;background:#FFFDF8;
+}
+.opt-text{min-width:0}
+.option.selected{border-color:var(--brown);background:#F7EDDD;box-shadow:inset 0 0 0 1px var(--brown)}
+.option.selected .opt-key{background:var(--brown);border-color:var(--brown);color:#fff}
+.exam-nav{display:flex;gap:10px;margin-top:6px}
+.exam-nav .btn{flex:1}
+.exam-nav .btn.submit{flex:0 0 78px;font-size:14px;padding:10px 8px}
+.sheet-box{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+.sheet-box summary{
+  padding:12px 14px;font-size:14px;color:var(--brown-d);cursor:pointer;
+  list-style:none;display:flex;align-items:center;gap:8px;
+}
+.sheet-box summary::-webkit-details-marker{display:none}
+.sheet-box summary::after{content:"›";margin-left:auto;color:var(--brown-l);transform:rotate(90deg);transition:transform .18s}
+.sheet-box[open] summary::after{transform:rotate(-90deg)}
+.sheet-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:2px 14px 14px}
+.sheet-cell{
+  height:44px;border:1px solid var(--line);border-radius:9px;background:#FFFDF8;
+  color:var(--muted);font-size:13px;cursor:pointer;
+}
+.sheet-cell.done{background:#F2E6D3;color:var(--brown-d);border-color:#DFC9A9;font-weight:700}
+.sheet-cell.current{box-shadow:0 0 0 2px var(--brown);border-color:var(--brown);color:var(--brown-d);font-weight:700}
+.result-head{text-align:center;padding:10px 0 2px}
+.ring{
+  width:134px;height:134px;border-radius:50%;margin:4px auto 12px;position:relative;
+  display:grid;place-items:center;
+  background:conic-gradient(var(--brown) calc(var(--p,0) * 1%), #EBDCC3 0);
+}
+.ring::after{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--paper)}
+.ring-inner{position:relative;z-index:1;text-align:center;line-height:1.15}
+.ring-inner strong{display:block;font-family:var(--serif);font-size:38px;color:var(--brown-d);letter-spacing:0}
+.ring-inner span{font-size:11.5px;color:var(--muted);letter-spacing:2px}
+.score-title{margin:0;font-family:var(--serif);font-size:20px;color:var(--brown-d);letter-spacing:2px}
+.score-sub{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;text-align:center}
+.result-stats div{background:#FBF5E9;border:1px solid #EDE0CB;border-radius:10px;padding:9px 4px}
+.result-stats strong{display:block;font-size:20px;font-family:var(--serif);color:var(--brown-d)}
+.result-stats span{font-size:12px;color:var(--muted)}
+.review{margin-top:20px}
+.review-item{
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  padding:13px 14px;margin-bottom:10px;
+}
+.rev-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:6px}
+.rev-status{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px}
+.rev-status.ok{color:#3F6B4F;background:#E9F1E7}
+.rev-status.no{color:var(--red);background:#F9E3DD}
+.rev-stem{font-size:15px;font-weight:600;line-height:1.7;margin:2px 0 8px}
+.rev-opt{
+  font-size:14px;line-height:1.65;padding:6px 10px;border-radius:8px;margin:5px 0;
+  border:1px solid transparent;background:#FCF8F0;
+}
+.rev-opt.right{border-color:#BCD3BC;background:#EEF5EC;color:#335C3F;font-weight:600}
+.rev-opt.wrong{border-color:#EBC5BC;background:#FBEAE5;color:var(--red)}
+.rev-analysis{
+  margin-top:9px;padding:9px 11px;border-left:3px solid var(--brown-l);
+  background:#FBF7EE;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.75;color:#5C4A38;
+}
+.rev-analysis b{color:var(--brown-d)}
+.exam-intro h2{margin:0 0 6px;font-family:var(--serif);font-size:22px;letter-spacing:2px;color:var(--brown-d)}
+.exam-intro p{margin:6px 0;font-size:14px;color:var(--muted);line-height:1.8}
+.rules{margin:12px 0 4px;padding-left:20px;font-size:14px;line-height:1.9}
+.rules li::marker{color:var(--brown-l)}
+.hint{
+  margin-top:14px;padding:10px 12px;border-radius:10px;background:#FBF5E9;
+  border:1px dashed #E6D5B8;font-size:12.5px;color:#7A6750;line-height:1.7;
+}
+
+/* ---------- 错题本 ---------- */
+.wrong-toolbar{display:flex;gap:10px;align-items:center;margin-top:14px}
+.wrong-toolbar .btn{flex:1}
+.wrong-summary{
+  display:flex;align-items:flex-start;gap:10px;width:100%;
+  padding:13px 14px;border:0;background:transparent;text-align:left;
+  color:var(--ink);font:inherit;cursor:pointer;
+}
+.wrong-item{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:10px;overflow:hidden}
+.wrong-item[open]{border-color:var(--brown-l)}
+.wrong-item .wrong-summary{list-style:none}
+.wrong-item summary::-webkit-details-marker{display:none}
+.wrong-summary .w-idx{
+  flex:0 0 26px;height:26px;border-radius:50%;background:#F2E6D3;color:var(--brown);
+  font-size:12px;display:grid;place-items:center;font-weight:700;margin-top:2px;
+}
+.wrong-summary .w-main{flex:1;min-width:0}
+.wrong-summary .w-stem{font-size:14.5px;line-height:1.6;font-weight:600;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.wrong-summary .w-meta{margin-top:4px;font-size:11.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.wrong-body{padding:2px 14px 14px;border-top:1px dashed var(--line)}
+.wrong-body .rev-opt{margin:6px 0}
+.wrong-actions{display:flex;justify-content:flex-end;margin-top:10px}
+
+/* ---------- 操作口诀 ---------- */
+.mnemonic{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;margin-bottom:12px;box-shadow:var(--shadow);
+}
+.mn-title{
+  margin:0 0 10px;font-family:var(--serif);font-size:16px;letter-spacing:1px;
+  color:var(--brown-d);display:flex;align-items:center;gap:8px;
+}
+.mn-title::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--red)}
+.mn-lines{
+  margin:0;padding:12px 8px;border-radius:10px;background:#FCF6EA;
+  font-family:var(--kai);font-size:17px;line-height:2.05;letter-spacing:1.6px;
+  color:var(--ink);text-align:center;white-space:pre-line;
+}
+.mn-explain{margin:10px 2px 0;font-size:13.5px;line-height:1.78;color:var(--muted)}
+.mn-explain b{color:var(--brown-d)}
+
+/* ---------- 提示条 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+  transform:translate(-50%, 14px);z-index:60;
+  max-width:86vw;padding:10px 18px;border-radius:22px;
+  background:rgba(70,48,32,.94);color:#FFF9EE;font-size:13.5px;line-height:1.5;
+  box-shadow:0 8px 24px rgba(50,32,20,.25);
+  opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
+  text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{
+  margin:26px 2px 0;padding-top:14px;border-top:1px solid var(--line);
+  font-size:11.5px;color:#9A8A78;line-height:1.8;text-align:center;
+}
+@media (min-width:640px){
+  body{background:#F2E9DA}
+  .app{
+    background:var(--bg);
+    box-shadow:0 0 0 1px var(--line), 0 24px 60px rgba(94,61,36,.13);
+    border-radius:2px;
+  }
+}
+/* ---------- 考前抢分入口 / 星级 / 三步找穴 / 补泻纠错 ---------- */
+.sprint-entry{
+  display:flex;align-items:center;gap:12px;width:100%;
+  margin-top:14px;padding:14px 14px;
+  border:0;border-radius:var(--r);
+  background:linear-gradient(135deg,#6B4226 0%,#8A5A38 100%);
+  color:#FFF9EE;text-align:left;cursor:pointer;font:inherit;
+  box-shadow:0 10px 24px rgba(107,66,38,.22);
+}
+.sprint-entry:active{transform:scale(.99)}
+.sprint-entry .seal-sm{
+  flex:0 0 44px;width:44px;height:44px;border-radius:10px;
+  border:1px solid rgba(255,249,238,.55);
+  display:grid;place-items:center;
+  font-family:var(--serif);font-size:20px;font-weight:700;
+  background:rgba(255,249,238,.12);
+}
+.sprint-entry .sp-kicker{display:block;font-size:10.5px;letter-spacing:2px;color:#E8D6B8}
+.sprint-entry strong{display:block;font-family:var(--serif);font-size:19px;letter-spacing:1.5px;line-height:1.35}
+.sprint-entry small{display:block;margin-top:2px;font-size:11.5px;color:#E8D6B8}
+.sprint-entry .chev{margin-left:auto;font-size:24px;color:#F3E6D2}
+.stars{display:inline-flex;gap:1px;flex:0 0 auto;font-size:11.5px;letter-spacing:0;color:#B8860B}
+.stars.s3{color:var(--red)}
+.stars.s1{color:#A99884}
+.stars-legend{display:flex;gap:12px;flex-wrap:wrap;margin:8px 2px 0;font-size:12px;color:var(--muted)}
+.stars-legend b{font-weight:700}
+.loc-steps{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.loc-step{
+  display:flex;gap:8px;align-items:flex-start;
+  padding:8px 10px;border:1px solid #EFE2CC;border-radius:9px;
+  background:#FBF6EA;font-size:14px;line-height:1.65;
+}
+.loc-step b{
+  flex:0 0 auto;padding:1px 6px;border-radius:5px;
+  background:#F0E2CC;color:var(--brown-d);font-size:11px;font-weight:700;
+  white-space:nowrap;margin-top:1px;
+}
+.loc-hint{margin:6px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+.correction-box{
+  margin-top:12px;padding:10px 12px;
+  border:1.5px solid var(--red);border-radius:10px;background:#FFF7F4;
+}
+.correction-title{
+  display:flex;align-items:center;gap:6px;
+  font-size:12.5px;font-weight:700;color:var(--red);margin-bottom:6px;
+}
+.corr-row{padding:6px 0;border-top:1px dashed #EBC5BC;font-size:13px;line-height:1.65}
+.corr-row:first-of-type{border-top:0;padding-top:0}
+.corr-sym{
+  display:inline-block;margin-right:6px;padding:0 6px;border-radius:5px;
+  background:#F7DDD6;color:var(--red);font-size:11.5px;
+}
+.corr-ok{display:block;margin-top:2px;color:#2F6B45}
+.corr-no{display:block;margin-top:2px;color:var(--red)}
+.group-mnemonic{
+  margin:8px 1px 0;padding:8px 12px;
+  border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  background:#FBF5E9;font-family:var(--kai);
+  font-size:14px;line-height:1.7;color:#6E5C46;
+}
+.group-mnemonic b{color:var(--brown-d);font-family:var(--sans);font-size:11.5px;letter-spacing:1px}
+
+/* ---------- 考前入门 ---------- */
+.intro-lead{margin:16px 2px 0;font-size:14px;line-height:1.8;color:var(--muted)}
+.intro-lead b{color:var(--brown-d)}
+.tech-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.tech-card{
+  padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+  background:var(--paper);box-shadow:var(--shadow);
+}
+.tech-head{display:flex;align-items:center;gap:10px}
+.tech-icon{
+  flex:0 0 38px;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;background:#F3E6D2;color:var(--brown-d);
+  font-family:var(--serif);font-size:19px;font-weight:700;
+}
+.tech-head strong{font-family:var(--serif);font-size:17px;letter-spacing:1px;color:var(--brown-d)}
+.tech-tag{margin-left:auto;font-size:11px;color:var(--brown);background:#F7EEDD;border:1px solid #E4D2B8;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.tech-plain{margin:8px 0 0;font-size:14.5px;line-height:1.75}
+.tech-meta{margin:6px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.tech-meta b{color:var(--brown-d)}
+.intro-list{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.85}
+.intro-list li{margin:3px 0}
+.intro-list li::marker{color:var(--red)}
+.intro-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}
+.intro-table th,.intro-table td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.intro-table th{background:#F2E5CF;color:var(--brown-d);white-space:nowrap}
+.intro-table td:first-child{font-weight:700;color:var(--brown-d);white-space:nowrap}
+.intro-table-wrap{border:1px solid var(--line);border-radius:10px;overflow:auto;background:var(--paper)}
+.steps3{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.steps3 div{padding:9px 11px;border:1px solid #E6D5B8;border-radius:9px;background:#FBF5E9;font-size:13.5px;line-height:1.65}
+.steps3 b{display:block;color:var(--brown-d);font-size:12px;letter-spacing:1px;margin-bottom:2px}
+
+/* ---------- 考前抢分速记 ---------- */
+.sprint-head{
+  margin-top:14px;padding:14px 16px;border-radius:14px;
+  background:#5E3D24;color:#FFF9EE;position:relative;overflow:hidden;
+}
+.sprint-head::after{
+  content:"抢";position:absolute;right:10px;bottom:-14px;
+  font-family:var(--serif);font-size:84px;color:rgba(255,249,238,.08);line-height:1;
+}
+.sprint-head h1{margin:0;font-family:var(--serif);font-size:23px;letter-spacing:2px}
+.sprint-head p{margin:4px 0 0;font-size:12.5px;color:#E8D6B8;line-height:1.6}
+.sprint-chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;-webkit-overflow-scrolling:touch}
+.sprint-chips .chip{min-height:38px;padding:5px 12px;font-size:12.5px}
+.sprint-module{scroll-margin-top:74px;margin-top:18px}
+.sprint-module h2{
+  margin:0 0 8px;font-family:var(--serif);font-size:17px;
+  letter-spacing:1px;color:var(--brown-d);
+  display:flex;align-items:center;gap:8px;
+}
+.sprint-module h2 span{
+  display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:var(--red);color:#fff;font-family:var(--sans);font-size:12px;
+}
+.sp-card{
+  padding:10px 12px;border:1px solid var(--line);border-radius:12px;
+  background:var(--paper);box-shadow:var(--shadow);
+}
+.sp-law{display:flex;gap:8px;padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.6}
+.sp-law:first-child{border-top:0;padding-top:0}
+.sp-law-k{flex:0 0 62px;color:var(--brown);font-weight:700;font-size:12px;padding-top:1px}
+.sp-law-v{flex:1;min-width:0}
+.sp-law-tip{display:block;margin-top:1px;font-size:11.5px;color:var(--muted)}
+.sp-part{
+  margin-top:8px;border:1px solid var(--line);border-radius:11px;
+  background:var(--paper);overflow:hidden;
+}
+.sp-part summary{
+  display:flex;align-items:center;gap:8px;padding:10px 12px;
+  color:var(--brown-d);font-size:14px;font-weight:700;cursor:pointer;list-style:none;
+}
+.sp-part summary::-webkit-details-marker{display:none}
+.sp-part summary::after{content:"›";margin-left:auto;color:var(--brown-l);transform:rotate(90deg);transition:transform .18s}
+.sp-part[open] summary::after{transform:rotate(-90deg)}
+.sp-table-wrap{overflow-x:auto;border-top:1px solid var(--line)}
+.sp-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55;min-width:520px}
+.sp-table th,.sp-table td{padding:7px 9px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+.sp-table th{background:#F5E9D6;color:var(--brown-d);white-space:nowrap;font-size:11.5px}
+.sp-table td:first-child{font-weight:700;color:var(--brown-d);white-space:nowrap}
+.sp-table .sp-b{color:#2F6B45}
+.sp-table .sp-x{color:var(--red)}
+.sp-points{padding:2px 12px 12px}
+.sp-point{padding:8px 0;border-top:1px dashed var(--line)}
+.sp-point:first-child{border-top:0}
+.sp-point-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sp-point-name{font-weight:700;color:var(--brown-d);font-size:14px}
+.sp-point-loc{font-size:12px;color:var(--muted);line-height:1.55;margin-top:2px}
+.sp-point-eff{
+  font-size:12.5px;line-height:1.6;margin-top:2px;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.sp-compound-row{display:flex;gap:8px;padding:7px 0;border-top:1px dashed var(--line);font-size:13px;line-height:1.6}
+.sp-compound-row:first-child{border-top:0}
+.sp-compound-row > span:last-child{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.sp-compound-name{flex:0 0 92px;font-weight:700;color:var(--brown-d);font-size:12.5px}
+.sp-oral{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#FBF6EA}
+.sp-oral b{display:block;color:var(--brown-d);font-size:13px;margin-bottom:3px}
+.sp-oral p{margin:0;font-size:13px;line-height:1.75;color:#5C4A38}
+.sp-note{margin:10px 2px 0;font-size:12px;color:var(--muted);line-height:1.7}
+.sp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* ---------- 首页重构 / 全局搜索 ---------- */
+.home-section{margin-top:18px}
+.home-section-title{
+  margin:0 2px 8px;display:flex;align-items:center;gap:8px;
+  font-family:var(--serif);font-size:15px;letter-spacing:1.5px;color:var(--brown-d);
+}
+.home-section-title::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--gold)}
+.nav-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.nav-tile{
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  min-height:92px;padding:12px;border:1px solid var(--line);border-radius:12px;
+  background:var(--paper);box-shadow:var(--shadow);text-align:left;cursor:pointer;
+  color:var(--ink);font:inherit;
+}
+.nav-tile:active{transform:scale(.988);border-color:var(--brown-l)}
+.nav-tile .tile-icon{
+  width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  background:#F3E6D2;color:var(--brown-d);font-family:var(--serif);
+  font-size:15px;font-weight:700;
+}
+.nav-tile strong{font-size:14.5px;letter-spacing:.5px;line-height:1.3}
+.nav-tile small{font-size:11px;line-height:1.45;color:var(--muted)}
+.train-panel{
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:var(--paper);box-shadow:var(--shadow);
+}
+.train-panel .nav-card{
+  border:0;border-radius:0;box-shadow:none;border-top:1px dashed var(--line);
+  padding:12px 14px;
+}
+.train-panel .nav-card:first-child{border-top:0}
+.train-panel .nav-card:active{background:#FBF5E9;transform:none}
+.global-search{margin-top:12px}
+.global-results{margin-top:8px}
+.global-results:empty{display:none}
+.gr-box{
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:var(--paper);box-shadow:var(--shadow);
+}
+.gr-item{
+  display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;
+  border:0;border-top:1px dashed var(--line);background:transparent;
+  text-align:left;color:var(--ink);font:inherit;cursor:pointer;
+}
+.gr-item:first-child{border-top:0}
+.gr-item:active{background:#FBF5E9}
+.gr-type{
+  flex:0 0 auto;padding:1px 6px;border-radius:5px;font-size:10.5px;
+  background:#F2E6D3;color:var(--brown);border:1px solid #E6D3B6;white-space:nowrap;
+}
+.gr-item strong{font-size:13.5px;white-space:nowrap}
+.gr-item small{
+  flex:1;min-width:0;font-size:11.5px;color:var(--muted);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.gr-empty{padding:12px;font-size:12.5px;color:var(--muted);text-align:center}
+
+/* ---------- 模型对照图例 ---------- */
+/* ---------- 小儿模型示意图 ---------- */
+.model-stage{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.model-panel{
+  padding:8px 6px 2px;border:1px solid var(--line);border-radius:12px;
+  background:var(--paper);box-shadow:var(--shadow);text-align:center;
+}
+.model-panel h3{
+  margin:1px 0 0;font-family:var(--serif);font-size:13px;
+  letter-spacing:1px;color:var(--brown-d);
+}
+.baby-svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.baby-svg .hs{cursor:pointer}
+.baby-svg .hs-shape{
+  fill:transparent;stroke:transparent;stroke-width:1.6;pointer-events:all;
+  transition:fill .15s ease,stroke .15s ease;
+}
+.baby-svg .hs:hover .hs-shape,
+.baby-svg .hs:focus .hs-shape{fill:rgba(178,58,46,.08);stroke:var(--red);stroke-dasharray:3 2}
+.baby-svg .hs-pill{fill:#FFFDF8;stroke:#E8DAC4;stroke-width:1}
+.baby-svg .hs-text{
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:12px;fill:#5E3D24;pointer-events:none;
+}
+.model-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.model-chips .chip{min-height:34px;padding:4px 10px;font-size:12px;border-radius:17px}
+.model-caption{margin:8px 2px 0;font-size:11.5px;line-height:1.65;color:var(--muted)}
+.model-view{
+  scroll-margin-top:74px;
+  margin-top:9px;border:1px solid var(--line);border-radius:12px;
+  background:var(--paper);overflow:hidden;box-shadow:var(--shadow);
+}
+.model-view summary{
+  display:flex;align-items:center;gap:8px;padding:12px 13px;
+  cursor:pointer;list-style:none;color:var(--brown-d);font-weight:700;font-size:14.5px;
+}
+.model-view summary::-webkit-details-marker{display:none}
+.model-view summary::after{content:"›";margin-left:auto;color:var(--brown-l);transform:rotate(90deg);transition:transform .18s}
+.model-view[open] summary::after{transform:rotate(-90deg)}
+.model-view .mv-icon{
+  flex:0 0 30px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  background:#F3E6D2;color:var(--brown-d);font-family:var(--serif);font-size:14px;
+}
+.model-view .mv-hint{font-size:11px;color:var(--muted);font-weight:400;margin-left:auto;margin-right:6px}
+.model-points{padding:0 13px 12px;border-top:1px dashed var(--line)}
+.model-point{padding:9px 0;border-top:1px dashed var(--line)}
+.model-point:first-child{border-top:0}
+.model-point.match{background:#FBF1E7;margin:0 -13px;padding-left:13px;padding-right:13px}
+.model-point-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.model-point-name{font-size:14.5px;font-weight:600}
+.model-point-name.must{color:var(--red);font-weight:700}
+.model-point-loc{font-size:12.8px;line-height:1.65;color:#5C4A38;margin-top:2px}
+.model-warn{
+  margin-top:5px;padding:5px 8px;border-left:3px solid var(--red);
+  border-radius:0 6px 6px 0;background:#FFF7F4;
+  font-size:11.8px;line-height:1.55;color:var(--red);
+}
+
+/* ---------- 病证处方 ---------- */
+.formula-card{
+  margin-top:9px;border:1px solid var(--line);border-radius:12px;
+  background:var(--paper);overflow:hidden;box-shadow:var(--shadow);
+}
+.formula-card summary{
+  display:flex;align-items:center;gap:8px;padding:12px 13px;
+  cursor:pointer;list-style:none;color:var(--brown-d);font-size:15px;font-weight:700;
+}
+.formula-card summary::-webkit-details-marker{display:none}
+.formula-card summary::after{content:"›";margin-left:auto;color:var(--brown-l);transform:rotate(90deg);transition:transform .18s}
+.formula-card[open] summary::after{transform:rotate(-90deg)}
+.formula-body{padding:0 13px 13px;border-top:1px dashed var(--line)}
+.formula-row{margin-top:10px}
+.formula-label{
+  display:inline-block;padding:1px 7px;margin-bottom:3px;border-radius:5px;
+  background:#F7EEDD;border:1px solid #E4D2B8;color:var(--brown);font-size:11px;letter-spacing:1px;
+}
+.formula-row p{margin:0;font-size:13.2px;line-height:1.7}
+.formula-points{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.formula-add{margin-top:5px;font-size:12.3px;line-height:1.75;color:#5C4A38}
+.formula-add b{color:var(--brown-d);font-weight:600}
+.formula-add .fp{margin:2px 3px 0 0}
+.fp{
+  display:inline-flex;align-items:center;gap:2px;
+  min-height:36px;padding:4px 9px;border-radius:6px;
+  background:#F7EEDD;border:1px solid #E4D2B8;color:var(--brown-d);
+  font:inherit;font-size:12px;line-height:1.3;cursor:pointer;
+}
+.fp:active{background:#F0E2CC}
+.fp.star{background:#FBE9E4;border-color:#EBC5BC;color:var(--red);font-weight:700}
+.formula-mnemonic{
+  margin-top:10px;padding:8px 10px;border-radius:8px;
+  background:#FBF5E9;border:1px dashed #E6D5B8;
+  font-family:var(--kai);font-size:14px;line-height:1.7;color:#6E5C46;
+}
+.formula-mnemonic b{color:var(--brown-d);font-family:var(--sans);font-size:11px}
+
+@media (max-width:359px){
+  .nav-grid{gap:7px}
+  .nav-tile{padding:10px;min-height:86px}
+  .nav-tile small{font-size:10.5px}
+  .model-stage{grid-template-columns:1fr}
+}
+@media (min-width:520px){
+  .tech-grid{grid-template-columns:1fr 1fr}
+  .steps3{grid-template-columns:repeat(3,1fr)}
+}
+
+@media (max-width:359px){
+  .g-desc{display:none}
+  .hero h1{font-size:25px;letter-spacing:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn hide-vis" id="backBtn" type="button" aria-label="返回首页" aria-hidden="true" tabindex="-1">←</button>
+    <div class="topbar-title" id="topTitle">小儿推拿 · 实操考点</div>
+    <span class="spacer" aria-hidden="true"></span>
+  </header>
+  <main id="views">
+    <section class="view" id="view-home" aria-label="首页"></section>
+    <section class="view" id="view-atlas" aria-label="考点速记"></section>
+    <section class="view" id="view-compare" aria-label="补泻速查"></section>
+    <section class="view" id="view-exam" aria-label="模拟考试"></section>
+    <section class="view" id="view-wrong" aria-label="错题本"></section>
+    <section class="view" id="view-tips" aria-label="操作口诀"></section>
+    <section class="view" id="view-intro" aria-label="考前入门"></section>
+    <section class="view" id="view-sprint" aria-label="考前抢分速记"></section>
+    <section class="view" id="view-model" aria-label="模型对照图例"></section>
+    <section class="view" id="view-formula" aria-label="常见病证处方"></section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<noscript>
+  <p style="padding:20px;text-align:center;background:#FFFDF8;color:#3B2E25">
+    本工具需要启用 JavaScript 才能查看考点与答题。
+  </p>
+</noscript>
+<script>
+const REGIONS = [];
+
+REGIONS.push({
+  id: "basic",
+  name: "基础总则",
+  desc: "必背",
+  items: [
+    {
+      id: "b-method",
+      n: "推拿手法总则",
+      l: "全身各部，以头面、四肢、胸腹、腰背为主。",
+      o: "以推、揉、摩、按、掐、运、捏、拿、搓、摇、擦等手法为主；要求 **轻快柔和、平稳着实**，着力不浮不滞，频率和力度随年龄、体质、病情调整。",
+      e: "调和气血、疏通经络、调理脏腑、扶正祛邪。",
+      x: ["总则八字：**轻快柔和、平稳着实**。", "小儿肌肤娇嫩，手法宜轻，**忌粗暴蛮推**。", "操作一般**先轻后重、由浅入深**，以皮肤微红为度。"],
+      c: "操作前修剪指甲、搓热双手；可蘸滑石粉、爽身粉等介质；室内避风保暖，饭后不宜立即推拿。"
+    },
+    {
+      id: "b-tonify",
+      n: "补泻总则",
+      l: "全身穴位通用的补泻原则。",
+      o: "**旋推为补，直推为清**；**向心（向指根）为补，离心为清**；顺经为补，逆经为泻；轻刺激、时间长多为补，重刺激、时间短多为泻。",
+      e: "虚则补之，实则泻之；补法扶正，泻法祛邪。",
+      x: ["**向心为补、离心为清**。", "**补法轻缓柔和，泻法重快有力**。", "虚证、寒证用补；实证、热证用清（泻）。"],
+      c: "补泻要结合体质与病证，不可机械套用；有的穴只补不泻（肾经多补少清），有的只清不补（天河水、六腑）。"
+    },
+    {
+      id: "b-media",
+      n: "介质与禁忌",
+      l: "全身；介质用于润滑皮肤、辅助手法。",
+      o: "常用介质：**滑石粉、爽身粉**（夏季多汗）、**葱姜水**（风寒）、**薄荷水或凉水**（发热）、**麻油或冬青膏**（冬春干燥）。",
+      e: "润滑防损、助手法透达，并随介质兼取药效。",
+      x: ["介质**不是必用**，皮肤湿润可不加。", "**禁忌**：皮肤破损、湿疹渗液、骨折、急腹症、传染病、高热神昏、出血倾向等。", "操作时**避风保暖**，饭后不宜立即推拿。"],
+      c: "推拿后避风、忌生冷；若患儿哭闹剧烈、面色改变，应立即停止并就医。"
+    },
+    {
+      id: "b-exterior",
+      n: "外感四大手法",
+      l: "头面部四穴组合：天门、坎宫、太阳、耳后高骨。",
+      o: "**开天门**（两拇指自印堂交替直推至前发际）→ **推坎宫**（两拇指自眉心沿眉向两侧分推）→ **揉太阳**（中指端揉太阳穴）→ **掐揉耳后高骨**，各 30～50 次。",
+      e: "**疏风解表、发汗退热、镇惊除烦**。",
+      x: ["顺序：**开天门 → 推坎宫 → 揉太阳 → 掐揉耳后高骨**。", "主治**外感表证**：发热、鼻塞、头痛、无汗。", "常作为外感推拿的**起手式**。"],
+      c: "推拿后微汗为佳，避风；高热不退、精神差应及时就医。"
+    }
+  ]
+});
+
+REGIONS.push({
+  id: "head",
+  name: "头面颈项",
+  desc: "14 穴",
+  items: [
+    {
+      id: "tianmen",
+      n: "天门",
+      a: "攒竹",
+      l: "两眉中间（印堂）至前发际成一直线。",
+      o: "两拇指自下而上交替直推，称 **开天门**；30～50 次（或 100 次）。",
+      e: "发汗解表、开窍醒神、镇惊安神。",
+      x: ["**外感四大手法之首**。", "推拿方向**自下而上**（向发际）。"],
+      c: "操作宜轻快，蘸介质防擦伤皮肤。"
+    },
+    {
+      id: "kangong",
+      n: "坎宫",
+      l: "自眉心沿眉弓至眉梢成一直线，左右各一。",
+      o: "两拇指自眉心向两侧眉梢分推，称 **推坎宫**；30～50 次。",
+      e: "疏风解表、醒脑明目、止头痛。",
+      x: ["**分推方向由内向外**。", "治外感头痛、目赤、流泪。"],
+      c: "动作连贯，力度均匀，勿压眼球。"
+    },
+    {
+      id: "taiyang",
+      n: "太阳",
+      l: "眉梢与目外眦之间向后约 1 寸凹陷处。",
+      o: "中指端揉，称 **揉太阳**；或向耳后方向运，称运太阳。30～50 次。",
+      e: "疏风解表、清热明目、止头痛。",
+      x: ["**外感四大手法之一**。", "向眼方向运为补，向耳方向运为泻（教材口径）。"],
+      c: "避开眼球，揉动柔和。"
+    },
+    {
+      id: "yintang",
+      n: "印堂",
+      l: "两眉头连线中点。",
+      o: "拇指端按揉，称 **揉印堂**；或自印堂向上直推。30～50 次。",
+      e: "安神定惊、通鼻窍、明目。",
+      x: ["与**开天门起点**为同一位置。", "小儿夜啼、鼻塞常用。"],
+      c: "按揉力度轻，皮肤发红即可。"
+    },
+    {
+      id: "shangen",
+      n: "山根",
+      l: "两目内眦连线中点，鼻根低洼处。",
+      o: "拇指指甲掐，称 **掐山根**；或用拇指端揉。掐 3～5 次。",
+      e: "开窍醒神、定惊、通鼻窍。",
+      x: ["**惊风、惊惕不安**常用掐法。", "掐后宜揉以缓解刺激。"],
+      c: "掐法刺激强，次数宜少，勿掐破皮肤。"
+    },
+    {
+      id: "renzhong",
+      n: "人中",
+      l: "人中沟上 1/3 与下 2/3 交界处。",
+      o: "拇指指甲掐，称 **掐人中**；3～5 次，或以醒为度。",
+      e: "开窍醒神、回阳救逆。",
+      x: ["**急救要穴**，用于昏厥、惊风。", "掐至患儿啼哭即止。"],
+      c: "仅作急救辅助，病情危重须立即就医。"
+    },
+    {
+      id: "yingxiang",
+      n: "迎香",
+      l: "鼻翼外缘中点旁，鼻唇沟中。",
+      o: "食、中二指揉，称 **揉迎香**；20～30 次。",
+      e: "通鼻窍、散风热。",
+      x: ["**鼻塞流涕**首选。", "常与揉太阳、推坎宫同用。"],
+      c: "面部皮肤薄，力度宜轻。"
+    },
+    {
+      id: "yaguan",
+      n: "牙关",
+      a: "颊车",
+      l: "耳下 1 寸，下颌骨角前上方凹陷处（颊车穴）。",
+      o: "拇指按揉，称 **揉牙关**；或拿、按。20～30 次。",
+      e: "通关开窍、祛风止痛。",
+      x: ["**口噤不开、牙关紧闭**常用。", "常配掐人中、掐老龙。"],
+      c: "操作时固定患儿头部，避免扭伤下颌。"
+    },
+    {
+      id: "xiongmen",
+      n: "囟门",
+      l: "前发际正中直上约 2 寸（百会前约 3 寸）。",
+      o: "拇指面或食、中二指面自前发际向囟门直推，称 **推囟门**；或揉、摩。50～100 次。",
+      e: "镇惊安神、开窍醒脑、通鼻窍。",
+      x: ["**前囟未闭者手法宜轻**。", "常与揉百会、揉小天心同用。"],
+      c: "**不可用力按压囟门**；囟门突起、凹陷应及时就医。"
+    },
+    {
+      id: "baihui",
+      n: "百会",
+      l: "两耳尖连线中点，头顶正中。",
+      o: "拇指端按揉，称 **揉百会**；或从百会向前后分推。30～50 次。",
+      e: "升阳举陷、安神醒脑、通窍。",
+      x: ["**脱肛、遗尿、久泻**配推上七节骨。", "前囟未闭者轻按。"],
+      c: "头皮薄，按揉不宜过重。"
+    },
+    {
+      id: "erhou",
+      n: "耳后高骨",
+      l: "耳后乳突（高骨）下凹陷处。",
+      o: "两拇指或中指端揉，称 **揉耳后高骨**；30～50 次。",
+      e: "疏风解表、镇惊除烦。",
+      x: ["**外感四大手法之一**。", "“高骨”即耳后乳突。"],
+      c: "勿压耳廓，动作轻柔。"
+    },
+    {
+      id: "fengchi",
+      n: "风池",
+      l: "枕骨下，胸锁乳突肌与斜方肌之间凹陷，平耳垂。",
+      o: "拇指与食、中指相对拿，称 **拿风池**；或揉。5～10 次。",
+      e: "发汗解表、祛风散寒、明目。",
+      x: ["**外感发热无汗**常用。", "拿后宜揉，缓解酸胀。"],
+      c: "颈部血管神经丰富，力度适中，勿双侧同时重压。"
+    },
+    {
+      id: "tianzhu",
+      n: "天柱骨",
+      l: "颈后发际正中至大椎成一直线。",
+      o: "食、中二指自上向下直推，称 **推天柱骨**；100～300 次。",
+      e: "降逆止呕、祛风散寒。",
+      x: ["**呕吐要穴**，方向**自上而下**（向下为降）。", "常与揉中脘、推脾经同用。"],
+      c: "项部轻柔，避免压迫气管。"
+    },
+    {
+      id: "qiaogong",
+      n: "桥弓",
+      l: "耳后翳风至锁骨上窝成一直线（胸锁乳突肌表面）。",
+      o: "拇指自上而下推，称 **推桥弓**；每侧 20～30 次。",
+      e: "平肝熄风、降逆。",
+      x: ["**只推一侧，不可两侧同时推**。", "常用于斜颈、肝阳上亢。"],
+      c: "颈动脉窦处，力度轻，禁双侧同时操作。"
+    }
+  ]
+});
+REGIONS.push({
+  id: "chest",
+  name: "胸腹部",
+  desc: "11 穴",
+  items: [
+    {
+      id: "tiantu",
+      n: "天突",
+      l: "胸骨上窝正中。",
+      o: "中指端按揉，称 **揉天突**；或先按后揉，10～30 次。",
+      e: "理气化痰、降逆平喘、止呕。",
+      x: ["**咳嗽痰多、咽喉不利**常用。", "按揉方向**向下**，不可向内深压。"],
+      c: "避免压迫气管，力度轻，患儿头稍后仰。"
+    },
+    {
+      id: "danzhong",
+      n: "膻中",
+      l: "两乳头连线中点，胸骨正中。",
+      o: "中指端揉，称 **揉膻中**；两拇指自膻中向两侧分推，称 **分推膻中**。50～100 次。",
+      e: "宽胸理气、止咳化痰。",
+      x: ["**气机要穴**，胸闷、咳喘常用。", "分推方向**自内向外**。"],
+      c: "胸部手法轻柔和缓，勿压胸骨。"
+    },
+    {
+      id: "rugen",
+      n: "乳根",
+      l: "乳头直下，第 5 肋间隙。",
+      o: "中指端揉，称 **揉乳根**；20～30 次。",
+      e: "宽胸理气、止咳平喘。",
+      x: ["常与**乳旁**同用治咳嗽。", "左右各一，双手同时操作。"],
+      c: "力度轻，勿挤压乳头。"
+    },
+    {
+      id: "rupang",
+      n: "乳旁",
+      l: "乳头旁开 0.2 寸。",
+      o: "中指端揉，称 **揉乳旁**；20～30 次。",
+      e: "宽胸理气、止咳化痰。",
+      x: ["与乳根同用，**左右各一**。", "治咳嗽、胸闷。"],
+      c: "避开乳头，动作轻柔。"
+    },
+    {
+      id: "xielei",
+      n: "胁肋",
+      l: "两胁腋下至天枢穴水平处。",
+      o: "两掌自两腋下对称搓摩至天枢（肚角），称 **搓摩胁肋**，又称 **按弦走搓摩**；50～100 次。",
+      e: "顺气化痰、除胸闷、开积聚。",
+      x: ["**复式手法“按弦走搓摩”的操作部位**。", "中气下陷、肾不纳气者**慎用**。"],
+      c: "自上而下对称搓摩，力度透达而不伤皮。"
+    },
+    {
+      id: "zhongwan",
+      n: "中脘",
+      l: "脐上 4 寸，胸骨下端与脐连线中点。",
+      o: "指揉称 **揉中脘**；掌摩称摩中脘。100～300 次。",
+      e: "健脾和胃、消食导滞、降逆。",
+      x: ["**呕吐、腹胀、泄泻**常用。", "常与摩腹、揉足三里同用。"],
+      c: "饭后 1 小时操作，胃部手法轻柔。"
+    },
+    {
+      id: "fu",
+      n: "腹",
+      l: "整个腹部。",
+      o: "掌面或四指面环形抚摩称 **摩腹**；两拇指自剑突沿肋弓向两侧分推称 **分推腹阴阳**。摩 3～5 分钟。",
+      e: "健脾和胃、理气消食、通便止泻。",
+      x: ["**摩腹逆时针为补、顺时针为泻**（主流教材口径）。", "腹泻用逆时针，便秘、食积用顺时针。"],
+      c: "宜空腹或饭后 1 小时操作；手法轻贴腹壁，不带动皮下组织。"
+    },
+    {
+      id: "qi",
+      n: "脐",
+      l: "肚脐正中。",
+      o: "中指端揉称 **揉脐**；掌摩称 **摩脐**；100～300 次。",
+      e: "温阳散寒、补益气血、健脾和胃、消食导滞。",
+      x: ["**止泻四法“龟尾七节，摩腹揉脐”之一**。", "揉脐**逆时针为补、顺时针为泻**。"],
+      c: "脐部皮肤薄，力度轻；脐疝者慎用。"
+    },
+    {
+      id: "tianshu",
+      n: "天枢",
+      l: "脐旁 2 寸，左右各一。",
+      o: "中指按脐、食与无名指分按两侧天枢同时揉，称 **揉天枢**；50～100 次。",
+      e: "疏调大肠、理气消滞。",
+      x: ["腹泻、便秘**双向调节**。", "常与摩腹、推上七节骨同用。"],
+      c: "力度适中，勿按压过深。"
+    },
+    {
+      id: "dantian",
+      n: "丹田",
+      l: "脐下 2～3 寸（小腹部）。",
+      o: "中指端揉，称 **揉丹田**；100～300 次。",
+      e: "培元固本、温补下元。",
+      x: ["**遗尿、久泻、脱肛**常用。", "常配揉百会、推上七节骨。"],
+      c: "膀胱充盈时不宜重按。"
+    },
+    {
+      id: "dujiao",
+      n: "肚角",
+      l: "脐下 2 寸，旁开 2 寸（大筋处）。",
+      o: "拇指与食、中指相对拿，称 **拿肚角**；3～5 次。",
+      e: "温中止痛、理气消滞。",
+      x: ["**腹痛要穴**。", "拿肚角**刺激强，一般 3～5 次，不可过久**。"],
+      c: "手法由轻到重，以患儿能耐受为度；腹痛剧烈应先就医。"
+    }
+  ]
+});
+
+REGIONS.push({
+  id: "back",
+  name: "腰背部",
+  desc: "9 穴",
+  items: [
+    {
+      id: "jianjing",
+      n: "肩井",
+      l: "大椎与肩峰连线中点，肩部最高处。",
+      o: "拿或按揉，称 **拿肩井**；3～5 次。",
+      e: "开通气血、通调一身气血。",
+      x: ["**总收法收尾用穴**。", "“井肩穴是大关津，掐此开通气血行”。"],
+      c: "力度适中，勿伤锁骨与颈部。"
+    },
+    {
+      id: "dazhui",
+      n: "大椎",
+      l: "第 7 颈椎棘突下凹陷。",
+      o: "拇指按揉，称 **揉大椎**；或推。30～50 次。",
+      e: "解表退热、通阳。",
+      x: ["**外感发热、项强**常用。", "常与清天河水同用。"],
+      c: "低头时取穴更准，力度轻。"
+    },
+    {
+      id: "fengmen",
+      n: "风门",
+      l: "第 2 胸椎棘突下旁开 1.5 寸。",
+      o: "拇指端揉，称 **揉风门**；50～100 次。",
+      e: "疏风解表、宣肺止咳。",
+      x: ["**外感咳嗽**常用。", "常与揉肺俞同用。"],
+      c: "背部手法避开脊柱骨突。"
+    },
+    {
+      id: "feishu",
+      n: "肺俞",
+      l: "第 3 胸椎棘突下旁开 1.5 寸。",
+      o: "拇指端揉，称 **揉肺俞**；自肺俞向两侧分推称 **分推肺俞**。50～100 次。",
+      e: "宣肺理气、止咳化痰。",
+      x: ["**咳嗽要穴**。", "分推肺俞治痰多、胸闷。"],
+      c: "双侧同时操作，力度轻。"
+    },
+    {
+      id: "pishu",
+      n: "脾俞",
+      l: "第 11 胸椎棘突下旁开 1.5 寸。",
+      o: "拇指端揉，称 **揉脾俞**；50～100 次。",
+      e: "健脾和胃、消食化积。",
+      x: ["**厌食、泄泻、疳积**常用。", "常配揉足三里、摩腹。"],
+      c: "饭前操作效果较好。"
+    },
+    {
+      id: "shenshu",
+      n: "肾俞",
+      l: "第 2 腰椎棘突下旁开 1.5 寸。",
+      o: "拇指端揉，称 **揉肾俞**；50～100 次。",
+      e: "补肾益元、强腰。",
+      x: ["**遗尿、久泻、五迟五软**常用。", "常配揉丹田、推上七节骨。"],
+      c: "手法轻柔，避免用力下压。"
+    },
+    {
+      id: "jizhu",
+      n: "脊柱",
+      a: "捏脊",
+      l: "大椎至龟尾（长强）成一直线。",
+      o: "**捏脊**：自下而上捏提，3～5 遍，最后两遍“捏三提一”；**推脊**：自上而下直推。",
+      e: "调阴阳、理气血、和脏腑、通经络、培元气。",
+      x: ["**捏脊自下而上为补**。", "**推脊自上而下能清热**。", "捏脊**方向不可颠倒**。"],
+      c: "饭后 1 小时操作；皮肤破损、急性发热期不宜。"
+    },
+    {
+      id: "qijiegu",
+      n: "七节骨",
+      l: "第 4 腰椎（命门）至尾骨端成一直线。",
+      o: "拇指面或食、中二指自下向上推为 **推上七节骨**，自上向下推为 **推下七节骨**；100～300 次。",
+      e: "上推温阳止泻；下推泻热通便。",
+      x: ["**方向决定补泻**：上推止泻、下推通便。", "虚寒泻**忌**下推；实热便秘**忌**上推。"],
+      c: "推时蘸介质防擦伤；方向不可错。"
+    },
+    {
+      id: "guiwei",
+      n: "龟尾",
+      l: "尾椎骨端。",
+      o: "拇指端或中指端揉，称 **揉龟尾**；100～300 次。",
+      e: "通调督脉、调理大肠，止泻通便。",
+      x: ["**止泻四法之一**。", "常与七节骨、摩腹、揉脐同用。"],
+      c: "尾骨处皮肤薄，力度轻。"
+    }
+  ]
+});
+REGIONS.push({
+  id: "upper",
+  name: "上肢部",
+  desc: "27 穴",
+  items: [
+    {
+      id: "pijing",
+      n: "脾经",
+      a: "脾土",
+      l: "拇指桡侧缘，指尖至指根成一直线。",
+      o: "向指根方向直推（或旋推拇指螺纹面）为 **补脾经**；向指尖方向直推为 **清脾经**。100～300 次。",
+      e: "补：健脾胃、补气血；清：清热利湿、消食化积。",
+      x: ["**向指根（向心）推为补，向指尖推为清**。", "**脾经宜补不宜清**（脾常不足）。"],
+      c: "操作时固定患儿拇指，蘸介质防擦伤。"
+    },
+    {
+      id: "ganjing",
+      n: "肝经",
+      l: "食指掌面，指尖至指根成一直线。",
+      o: "向指根直推为 **补肝经**；向指尖直推为 **清肝经**。100～300 次。",
+      e: "清肝经：平肝泻火、镇惊熄风；补法少用。",
+      x: ["**肝经宜清不宜补**，补之恐动肝火。", "小儿惊风、烦躁、目赤多用清法。"],
+      c: "肝经多用清法，虚证需辨证后再用补法。"
+    },
+    {
+      id: "xinjing",
+      n: "心经",
+      l: "中指掌面，指尖至指根成一直线。",
+      o: "向指根直推为 **补心经**；向指尖直推为 **清心经**。100～300 次。",
+      e: "清心泻火、镇惊安神；补心经能养心安神，少用。",
+      x: ["**心经宜清不宜补**（心常有余）。", "口舌生疮、夜啼、烦躁用清法。"],
+      c: "清法不宜过久，中病即止。"
+    },
+    {
+      id: "feijing",
+      n: "肺经",
+      l: "无名指掌面，指尖至指根成一直线。",
+      o: "向指根直推为 **补肺经**；向指尖直推为 **清肺经**。100～300 次。",
+      e: "补：补益肺气；清：宣肺止咳、清热解表。",
+      x: ["**肺经临床多用清法、少用补法**。", "外感咳嗽、痰多常用清肺经。"],
+      c: "久咳虚喘者方用补法，需辨证。"
+    },
+    {
+      id: "shenjing",
+      n: "肾经",
+      l: "小指掌面，指尖至指根成一直线。",
+      o: "向指根直推为 **补肾经**；向指尖直推为 **清肾经**。100～300 次。",
+      e: "补肾益脑、温养下元；清肾经能清利下焦湿热，少用。",
+      x: ["**肾经宜补不宜清**（肾常虚）。", "遗尿、五迟、久病体虚多用补法。"],
+      c: "补肾经宜久推，力度轻柔。"
+    },
+    {
+      id: "dachang",
+      n: "大肠",
+      l: "食指桡侧缘，指尖至虎口成一直线。",
+      o: "自指尖向虎口直推为 **补大肠**；自虎口向指尖直推为 **清大肠**。100～300 次。",
+      e: "补：温中涩肠止泻；清：清利肠热、导积通便。",
+      x: ["**向虎口（指根）为补，向指尖为清**。", "虚寒腹泻用补，肠热便秘用清。"],
+      c: "常与摩腹、推上七节骨、揉龟尾同用治腹泻。"
+    },
+    {
+      id: "xiaochang",
+      n: "小肠",
+      l: "小指尺侧缘，指尖至指根成一直线。",
+      o: "向指根直推为 **补小肠**；向指尖直推为 **清小肠**。100～300 次。",
+      e: "清：清利湿热、泌别清浊；补：温补下焦，少用。",
+      x: ["**小便短赤、泄泻**常用清小肠。", "“利小便即所以实大便”。"],
+      c: "操作小指尺侧，力度轻。"
+    },
+    {
+      id: "shending",
+      n: "肾顶",
+      l: "小指顶端（指端螺纹面）。",
+      o: "拇指端按揉，称 **揉肾顶**；100～300 次。",
+      e: "收敛元气、固表止汗。",
+      x: ["**自汗、盗汗要穴**。", "常配揉二人上马、补肺经。"],
+      c: "指端敏感，力度轻柔。"
+    },
+    {
+      id: "sihengwen",
+      n: "四横纹",
+      l: "掌面食、中、无名、小指第一指间关节横纹处。",
+      o: "拇指指甲依次掐，继以揉，称 **掐揉四横纹**；掐 3～5 次，揉 100 次。",
+      e: "消食导滞、理气和中。",
+      x: ["**疳积要穴**。", "与掌小横纹位置、功效不同，注意区分。"],
+      c: "掐法刺激强，掐后必揉。"
+    },
+    {
+      id: "zhangxiao",
+      n: "掌小横纹",
+      l: "掌面小指根下，尺侧掌横纹头。",
+      o: "拇指端揉，称 **揉掌小横纹**；100～300 次。",
+      e: "清热散结、宽胸宣肺。",
+      x: ["**肺炎喘嗽、痰热**常用。", "与四横纹区别：掌小横纹偏清肺化痰。"],
+      c: "揉动轻柔，避免擦伤掌根。"
+    },
+    {
+      id: "weijing",
+      n: "胃经",
+      l: "拇指掌面近掌端第 1 节（指根横纹至拇指掌指关节横纹）。",
+      o: "向指根直推为 **补胃经**，向指尖直推为 **清胃经**；或旋推为补。100～300 次。",
+      e: "补：健脾胃；清：清中焦湿热、和胃降逆。",
+      x: ["**恶心呕吐、口臭、便秘**用清胃经。", "胃经与脾经位置不同：脾经在拇指桡侧缘。"],
+      c: "辨证使用，脾胃虚寒者不宜过清。"
+    },
+    {
+      id: "banmen",
+      n: "板门",
+      l: "手掌大鱼际平面。",
+      o: "拇指端揉，称 **揉板门**；自拇指根推向腕横纹、或自腕横纹推向拇指根，均称 **推板门**。100～300 次。",
+      e: "健脾和胃、消食化滞、止呕止泻。",
+      x: ["**消食化积要穴**。", "推板门方向不同，止泻与止呕作用相反（教材：向腕横纹止泻，向拇指根止呕）。"],
+      c: "揉板门常与摩腹、清胃经同用。"
+    },
+    {
+      id: "neilaogong",
+      n: "内劳宫",
+      l: "掌心，第 2、3 掌骨之间偏于第 3 掌骨，握拳时中指尖下。",
+      o: "中指端揉，称 **揉内劳宫**；100～300 次。",
+      e: "清热除烦、清心泻火。",
+      x: ["**发热、口疮、烦躁**常用。", "水底捞明月以本穴为终点。"],
+      c: "手法轻柔，勿重压。"
+    },
+    {
+      id: "neibagua",
+      n: "内八卦",
+      l: "掌心周围，以内劳宫为圆心、圆心至中指根横纹约 2/3 为半径的圆周。",
+      o: "拇指面在圆周上运，称 **运内八卦**；顺运、逆运各 100～300 次。",
+      e: "顺运：宽胸理气、化痰消食；逆运：降逆止呕。",
+      x: ["**咳嗽痰多、呕吐、食积**常用。", "顺运偏于宽胸消食，逆运偏于降逆。"],
+      c: "运时拇指轻贴掌面，勿滞涩。"
+    },
+    {
+      id: "xiaotianxin",
+      n: "小天心",
+      l: "手掌大小鱼际交接处凹陷中。",
+      o: "中指端揉，称 **揉小天心**；屈指用指关节捣，称 **捣小天心**。揉 100～300 次，捣 5～20 次。",
+      e: "清热镇惊、安神定志、通窍。",
+      x: ["**夜啼、惊风、烦躁**常用。", "捣法刺激较强，次数宜少。"],
+      c: "捣法力度适中，勿伤掌根。"
+    },
+    {
+      id: "zongjin",
+      n: "总筋",
+      l: "掌后腕横纹中点。",
+      o: "拇指端揉，称 **揉总筋**；100～300 次。",
+      e: "清心泻火、散结止痉。",
+      x: ["**口舌生疮、夜啼**常用。", "打马过天河的起点。"],
+      c: "腕横纹处皮肤薄，力度轻。"
+    },
+    {
+      id: "fenshou",
+      n: "分手阴阳",
+      a: "分推阴阳",
+      l: "腕横纹两端，桡侧为阳池，尺侧为阴池。",
+      o: "两拇指自总筋向两侧分推，称 **分手阴阳**；100～300 次。",
+      e: "调和阴阳、理气血、清虚热。",
+      x: ["**寒热往来、烦躁、食积**常用。", "分推方向自中点向两侧。"],
+      c: "操作时固定患儿手腕。"
+    },
+    {
+      id: "shixuan",
+      n: "十宣",
+      l: "十指尖端，距指甲约 0.1 寸。",
+      o: "拇指指甲依次掐，称 **掐十宣**；3～5 次。",
+      e: "清热开窍、醒神。",
+      x: ["**高热惊厥急救**常用。", "掐后宜揉。"],
+      c: "急救手法，刺激强，勿掐破皮肤。"
+    },
+    {
+      id: "laolong",
+      n: "老龙",
+      l: "中指尖端，距指甲约 0.1 寸。",
+      o: "拇指指甲掐，称 **掐老龙**；3～5 次，或以醒为度。",
+      e: "开窍醒神、回阳救逆。",
+      x: ["**惊风、昏厥急救要穴**。", "常与掐人中同用。"],
+      c: "掐至啼哭即止，病情重者立即就医。"
+    },
+    {
+      id: "ershanmen",
+      n: "二扇门",
+      l: "手背中指掌指关节两侧凹陷中。",
+      o: "两拇指端掐揉，称 **掐揉二扇门**；掐 3～5 次，揉 100～300 次。",
+      e: "发汗解表、退热平喘。",
+      x: ["**风寒无汗要穴**。", "发汗作用强，体虚者慎用。"],
+      c: "汗出即止，不可过用。"
+    },
+    {
+      id: "errenshangma",
+      n: "二人上马",
+      l: "手背无名指与小指掌指关节后凹陷中。",
+      o: "拇指端揉，称 **揉二人上马**；100～300 次。",
+      e: "补肾滋阴、利水通淋、顺气散结。",
+      x: ["**阴虚、小便不利、喘咳**常用。", "常配揉肾顶、补肾经。"],
+      c: "力度轻柔，双侧可同时操作。"
+    },
+    {
+      id: "wailaogong",
+      n: "外劳宫",
+      l: "手背正中，与内劳宫相对。",
+      o: "中指端揉，称 **揉外劳宫**；100～300 次。",
+      e: "温阳散寒、升阳举陷。",
+      x: ["**风寒、腹痛、脱肛**常用。", "与内劳宫一温一清，注意区分。"],
+      c: "虚寒证多用，实热证慎用。"
+    },
+    {
+      id: "yiwofeng",
+      n: "一窝风",
+      l: "手背腕横纹正中凹陷处。",
+      o: "中指端揉，称 **揉一窝风**；100～300 次。",
+      e: "温中散寒、行气止痛。",
+      x: ["**风寒感冒、腹痛**常用。", "常与推三关同用。"],
+      c: "腕背皮肤薄，力度轻。"
+    },
+    {
+      id: "boyangchi",
+      n: "膊阳池",
+      l: "手背腕横纹上 3 寸，尺桡骨之间。",
+      o: "拇指端揉，称 **揉膊阳池**；100～300 次。",
+      e: "通大便、降逆、止头痛。",
+      x: ["**便秘要穴**。", "与腕部阳池穴位置不同。"],
+      c: "前臂背侧操作，力度适中。"
+    },
+    {
+      id: "sanguan",
+      n: "三关",
+      l: "前臂桡侧，腕横纹（阳池）至肘横纹（曲池）成一直线。",
+      o: "拇指桡侧或食、中二指自腕向肘直推，称 **推三关**；100～300 次。",
+      e: "温阳散寒、补气行气、发汗解表。",
+      x: ["**性温**，主治一切虚寒证。", "**非虚寒证慎用**。"],
+      c: "推三关蘸介质，速度均匀。"
+    },
+    {
+      id: "tianheshui",
+      n: "天河水",
+      l: "前臂掌侧正中，腕横纹至肘横纹成一直线。",
+      o: "食、中二指自腕向肘直推，称 **清天河水**；自内劳宫推至洪池，称 **大清天河水**。100～300 次。",
+      e: "清热解表、泻火除烦。",
+      x: ["**性凉平和**，外感发热首选。", "大清天河水清热力更强。"],
+      c: "虚寒证慎用；推时蘸水可增强清热。"
+    },
+    {
+      id: "liufu",
+      n: "六腑",
+      l: "前臂尺侧，肘横纹至腕横纹成一直线。",
+      o: "食、中二指自肘向腕直推，称 **退六腑**；100～300 次。",
+      e: "清热凉血、解毒。",
+      x: ["**性寒**，主治实热证。", "**虚寒证忌用**。"],
+      c: "退六腑与推三关寒温相对，辨证配伍。"
+    }
+  ]
+});
+REGIONS.push({
+  id: "lower",
+  name: "下肢部",
+  desc: "14 穴",
+  items: [
+    {
+      id: "jimen",
+      n: "箕门",
+      l: "大腿内侧，髌骨内上缘至腹股沟成一直线。",
+      o: "食、中二指自髌骨内上缘向上推至腹股沟，称 **推箕门**；100～300 次。",
+      e: "利尿通淋、清热。",
+      x: ["**小便短赤、水泻**常用。", "推箕门性平和，常配清小肠。"],
+      c: "局部皮肤薄，力度轻，蘸介质。"
+    },
+    {
+      id: "baichong",
+      n: "百虫",
+      l: "髌骨内上缘 2 寸（血海穴附近）。",
+      o: "拇指端按揉，称 **揉百虫**；100～300 次。",
+      e: "通经活络、止痒。",
+      x: ["**下肢痿软、皮肤瘙痒**常用。", "常与揉足三里同用。"],
+      c: "按揉以酸胀为度，勿过重。"
+    },
+    {
+      id: "xiyan",
+      n: "膝眼",
+      l: "髌骨下缘，髌韧带两侧凹陷处（内、外膝眼）。",
+      o: "拇、食指按揉，称 **揉膝眼**；20～30 次。",
+      e: "通经活络、消肿止痛。",
+      x: ["**下肢痿软、膝痛**常用。", "内、外膝眼同时操作。"],
+      c: "膝部红肿热痛时慎用。"
+    },
+    {
+      id: "zusanli",
+      n: "足三里",
+      l: "外膝眼下 3 寸，胫骨前嵴外一横指。",
+      o: "拇指端按揉，称 **揉足三里**；100～300 次。",
+      e: "健脾和胃、强壮身体。",
+      x: ["**保健要穴**，常揉可增强体质。", "常配摩腹、揉脾俞。"],
+      c: "按揉有酸胀感为佳，力度适中。"
+    },
+    {
+      id: "qianchengshan",
+      n: "前承山",
+      l: "小腿前侧，胫骨前嵴外缘，与后承山相对（外膝眼至解溪连线中段）。",
+      o: "拇指按揉或掐，称 **揉前承山**；20～30 次。",
+      e: "镇惊止痉、通络。",
+      x: ["**惊风抽搐、下肢痿软**常用。", "与后承山一前一后，注意区分。"],
+      c: "胫骨前缘皮肤薄，勿掐破。"
+    },
+    {
+      id: "sanyinjiao",
+      n: "三阴交",
+      l: "内踝尖上 3 寸，胫骨内侧缘后际。",
+      o: "拇指端按揉，称 **揉三阴交**；100～300 次。",
+      e: "健脾利湿、调补肝肾。",
+      x: ["**遗尿、小便不利、消化不良**常用。", "成人孕妇禁用，小儿操作力度轻。"],
+      c: "局部皮肤破损忌用。"
+    },
+    {
+      id: "jiexi",
+      n: "解溪",
+      l: "踝关节前横纹中点，两筋之间。",
+      o: "拇指端揉，称 **揉解溪**；100～300 次。",
+      e: "清胃热、止吐泻、通络。",
+      x: ["**踝痛、惊风**常用。", "常配揉足三里。"],
+      c: "踝部轻柔，避免扭转。"
+    },
+    {
+      id: "dadun",
+      n: "大敦",
+      l: "足大趾外侧爪甲角旁约 0.1 寸。",
+      o: "拇指指甲掐，称 **掐大敦**；3～5 次。",
+      e: "疏肝理气、镇惊。",
+      x: ["**惊风、疝气**常用。", "掐后宜揉。"],
+      c: "趾端敏感，勿掐破。"
+    },
+    {
+      id: "fenglong",
+      n: "丰隆",
+      l: "外踝尖上 8 寸，胫骨前嵴外二横指。",
+      o: "拇指端揉，称 **揉丰隆**；100～300 次。",
+      e: "化痰湿、和胃气。",
+      x: ["**痰多要穴**。", "常配揉掌小横纹、揉肺俞。"],
+      c: "按揉以酸胀为度。"
+    },
+    {
+      id: "weizhong",
+      n: "委中",
+      l: "腘窝横纹中点。",
+      o: "拇指或中指端揉，称 **揉委中**；100～300 次。",
+      e: "舒筋活络、清热。",
+      x: ["**下肢痿痹、腰痛**常用。", "常与揉后承山同用。"],
+      c: "腘窝血管神经丰富，力度轻。"
+    },
+    {
+      id: "houchengshan",
+      n: "后承山",
+      l: "小腿后侧，腓肠肌肌腹下凹陷处（承山穴）。",
+      o: "拇指端揉或拿，称 **揉后承山**；100～300 次。",
+      e: "镇惊止痉、通络止痛。",
+      x: ["**惊风抽搐、腿痛转筋**常用。", "与委中同用舒筋。"],
+      c: "力度由轻到重，避免抽筋。"
+    },
+    {
+      id: "pucan",
+      n: "仆参",
+      l: "外踝后下方，跟骨外侧凹陷处（昆仑直下）。",
+      o: "拇指端揉，称 **揉仆参**；100～300 次。",
+      e: "镇惊、通络。",
+      x: ["**惊风、下肢痿软**常用。", "常配揉昆仑。"],
+      c: "跟骨处皮肤薄，力度轻。"
+    },
+    {
+      id: "kunlun",
+      n: "昆仑",
+      l: "外踝尖与跟腱之间凹陷处。",
+      o: "拇指端掐揉，称 **掐揉昆仑**；20～30 次。",
+      e: "镇惊、舒筋。",
+      x: ["**惊风、踝痛**常用。", "成人孕妇禁用。"],
+      c: "掐法刺激强，掐后揉。"
+    },
+    {
+      id: "yongquan",
+      n: "涌泉",
+      l: "足底，屈足卷趾时足心最凹陷处（足底前 1/3）。",
+      o: "拇指面自足跟向足趾方向直推，称 **推涌泉**；或揉。100～300 次。",
+      e: "引火归元、清热除烦、安神。",
+      x: ["**发热、烦躁、夜啼**常用。", "推涌泉能引火下行。"],
+      c: "足底敏感，力度适中，睡前操作助眠。"
+    }
+  ]
+});
+const COMPOUND = {
+  id: "compound",
+  name: "复式手法",
+  desc: "12 法",
+  items: [
+    {
+      id: "huangfengrudong",
+      n: "黄蜂入洞",
+      l: "两鼻孔下缘（鼻翼下方）。",
+      o: "食、中二指指端着力贴于鼻孔下缘，腕关节主动，反复不间断揉动；用力均匀、持续、轻柔和缓。",
+      steps: [
+        "患儿仰卧或坐位，医者一手轻扶其头部，使头相对固定。",
+        "另一手食、中二指指端并拢，紧贴患儿两鼻孔下缘。",
+        "以腕关节为主动，带动着力部分做反复、不间断揉动 50～100 次。"
+      ],
+      e: "发汗解表、宣肺通窍。",
+      m: "外感风寒、发热无汗、鼻塞流涕、呼吸不畅，以及急慢性鼻炎。",
+      x: ["**发汗要法**，主治风寒无汗、鼻塞。", "操作**不可堵住鼻孔**，以指端贴鼻下缘揉动。"],
+      c: "力度均匀持续，蘸葱姜水可增强发汗；鼻腔干燥、出血时慎用。"
+    },
+    {
+      id: "yuanhouzhaiguo",
+      n: "猿猴摘果",
+      l: "两耳尖、耳垂；或手背螺蛳骨上皮。",
+      o: "以两手拇、食指捏提耳尖及耳垂，一扯一放，如猿猴摘果；亦可捏扯手背螺蛳骨上皮。",
+      steps: [
+        "两手食、中二指夹住患儿两耳尖，向上提 10～20 次。",
+        "再以拇、食指捏住两耳垂向下扯 10～20 次。",
+        "动作如猿猴摘果，一扯一放，反复操作。"
+      ],
+      e: "定惊悸、除寒积、通气机、和脾胃。",
+      m: "寒热往来、疟疾、食积、腹胀、呕吐、惊悸。",
+      x: ["**“猿猴摘果，去痰截疟之先锋”**。", "耳部操作以微红为度，勿破皮。"],
+      c: "提拉力度轻快；耳部有炎症时不做。"
+    },
+    {
+      id: "shuangfengzhanchi",
+      n: "双凤展翅",
+      a: "凤凰展翅",
+      l: "两手腕、肘部及手背。",
+      o: "握腕摆动、托肘摆腕、摇腕，如双凤展翅。",
+      steps: [
+        "患儿坐位或仰卧，医者双手握其腕部，两拇指分别按捏阴池、阳池。",
+        "向外摇摆腕关节，再以一手托其肘部、一手握其手背，上下摆动腕关节。",
+        "最后托肘握手背，摇动腕关节，如双凤展翅。"
+      ],
+      e: "祛寒解表、调气消食、行痰散结。",
+      m: "外感身热、咳喘痰多、胃寒呃逆、呕吐腹泻。",
+      x: ["别名**凤凰展翅**，操作以摇腕为主。", "**祛寒解表**，常与四大手法同用。"],
+      c: "摇动幅度由小到大，勿用力过猛。"
+    },
+    {
+      id: "canglongbaiwei",
+      n: "苍龙摆尾",
+      l: "前臂及肘部（总筋至肘）。",
+      o: "自总筋至肘来回搓揉，再拿肘摇动三指，如龙摆尾。",
+      steps: [
+        "一手拿住患儿食、中、无名三指。",
+        "另一手自总筋穴至肘部来回搓揉数遍。",
+        "拿住肘部，前手拿三指摇动如摆尾，20～30 次。"
+      ],
+      e: "开胸顺气、退热通便。",
+      m: "胸闷发热、烦躁不安、大便秘结。",
+      x: ["**开胸顺气**，治胸闷、便秘。", "摇动时三指并拢，动作连贯。"],
+      c: "搓揉力度适中，勿擦伤皮肤。"
+    },
+    {
+      id: "feijingzouqi",
+      n: "飞经走气",
+      l: "前臂掌侧（曲池至总筋）及手掌。",
+      o: "自曲池向下弹击至总筋，再拿阴阳池、屈伸摆指。",
+      steps: [
+        "一手拿住患儿四指，使掌面与前臂掌侧向上。",
+        "另一手食、中、无名、小指螺纹面自曲池向下弹击至总筋，反复数遍。",
+        "拿住阴池、阳池，屈伸摆动四指数次。"
+      ],
+      e: "行气、通窍、化痰。",
+      m: "肺热、气逆、咳喘、痰鸣。",
+      x: ["**行气化痰**，治咳喘痰鸣。", "弹击方向**自曲池至总筋**（向下）。"],
+      c: "弹击力适中，以患儿能耐受为度。"
+    },
+    {
+      id: "erlongxizhu",
+      n: "二龙戏珠",
+      l: "腕部阴池、阳池至曲池，及食、无名指端。",
+      o: "按捏阴阳池并向上移动至曲池，再摇食、无名指，如二龙戏珠。",
+      steps: [
+        "一手拿捏患儿食指、无名指指端。",
+        "另一手按捏阴池、阳池，边按捏边缓缓向上移动至曲池，约 5 次（寒证重按阳池，热证重按阴池）。",
+        "最后拿捏阴、阳池 5～6 次，摇动食、无名指各 20～40 次。"
+      ],
+      e: "调理阴阳、通阳散寒、清热镇惊。",
+      m: "寒热不和、四肢抽搐、惊厥。",
+      x: ["**寒证重按阳池、热证重按阴池**。", "调理阴阳，寒热错杂常用。"],
+      c: "按捏力度适中，摇指幅度由小到大。"
+    },
+    {
+      id: "shuidilaomingyue",
+      n: "水底捞明月",
+      a: "水底捞月",
+      l: "手掌（小指根至内劳宫）。",
+      o: "蘸凉水自小指根推运至内劳宫，边推边吹凉气。",
+      steps: [
+        "左手拿住患儿四指，使掌心向上。",
+        "右手滴凉水于患儿内劳宫处。",
+        "中指端蘸水，自小指根推运，经掌小横纹至内劳宫，边推边吹凉气，50～100 次。"
+      ],
+      e: "清热凉血、宁心除烦。",
+      m: "高热烦躁、神昏谵语，邪入营血之高热实证。",
+      x: ["**大寒大凉**，主治高热实证。", "自**小指根**推运至**内劳宫**。"],
+      c: "虚寒证禁用；操作后擦干手掌，避风。"
+    },
+    {
+      id: "damaguotianhe",
+      n: "打马过天河",
+      l: "前臂掌侧（总筋至洪池）。",
+      o: "先运内劳宫，再蘸凉水自总筋弹打至洪池，边弹边吹凉气。",
+      steps: [
+        "先运内劳宫 30～50 次。",
+        "右手食、中二指蘸凉水，自总筋穴起弹打至洪池（曲泽穴）。",
+        "边弹打边吹凉气，10～20 遍。"
+      ],
+      e: "清热解表、通经行气。",
+      m: "高热神昏、一切实热证。",
+      x: ["**性凉大寒**，主治实热。", "弹打方向**自总筋至洪池**（自腕向肘）。"],
+      c: "虚证、虚寒证慎用；力度轻快有节奏。"
+    },
+    {
+      id: "kaixuanji",
+      n: "开璇玑",
+      l: "胸腹部（璇玑至小腹）及腰骶。",
+      o: "分推璇玑、膻中，直推鸠尾至脐、脐至小腹，摩腹，推上七节骨，依次操作。",
+      steps: [
+        "两拇指自璇玑穴沿肋间隙自上而下向两侧分推至胁肋，36 次。",
+        "自膻中分推至胁肋，64 次。",
+        "自鸠尾穴向下直推至脐，64 次。",
+        "自脐向下直推至小腹（耻骨联合上缘），64 次。",
+        "以脐为中心顺时针或逆时针摩腹，左右各 64 次。",
+        "患儿俯卧，推上七节骨 50～100 遍。"
+      ],
+      e: "开通闭塞、宣通气机、消食化痰。",
+      m: "胸高气促、风寒痰闭、咳喘、食积腹胀、呕吐泄泻、外感发热、神昏惊搐。",
+      x: ["五法有序：**分推 → 直推 → 摩腹 → 推小腹 → 推上七节骨**。", "操作前搓热双手、避风寒，蘸葱姜汁更佳。"],
+      c: "室内温暖避风；急症、危症须及时就医，本法为辅助。"
+    },
+    {
+      id: "anxianzoucuomo",
+      n: "按弦走搓摩",
+      a: "搓摩胁肋",
+      l: "两胁腋下至天枢（肚角）。",
+      o: "两掌对称贴于两胁，自上而下搓摩至肚角。",
+      steps: [
+        "患儿坐位，或由家长抱坐怀中，两手自然下垂。",
+        "医者立于患儿身后，两手掌面着力，轻贴两侧胁肋部。",
+        "呈对称性搓摩，自上而下至肚角处，50～100 次。"
+      ],
+      e: "理气化痰、健脾消食。",
+      m: "痰积、咳嗽气喘、胸胁不畅、腹痛腹胀、饮食积滞、肝脾肿大。",
+      x: ["又名**搓摩胁肋**。", "**中气下陷、肾不纳气者慎用**。"],
+      c: "搓摩力度透达而不伤皮；肝脾肿大者须在医师指导下久搓。"
+    },
+    {
+      id: "rouqijiegu",
+      n: "揉脐及龟尾并擦七节骨",
+      l: "脐、龟尾、七节骨。",
+      o: "先揉脐，再揉龟尾，最后推（擦）七节骨，补泻取决于七节骨方向。",
+      steps: [
+        "患儿仰卧，用中指或食、中、无名指螺纹面揉脐 100～300 次。",
+        "患儿俯卧，用中指或拇指螺纹面揉龟尾 100～300 次。",
+        "自龟尾向上推至命门为补，自命门向下推至龟尾为泻，100～300 次。"
+      ],
+      e: "通调任督、调理肠腑、止泻导滞。",
+      m: "泄泻、痢疾、便秘。",
+      x: ["**补泻取决于七节骨方向**：推上为补、推下为泻。", "“龟尾七节，摩腹揉脐”为止泻四法。"],
+      c: "虚寒泻用上推，实热便秘用下推；皮肤破损忌。"
+    },
+    {
+      id: "zongshoufa",
+      n: "总收法",
+      a: "收诊法",
+      l: "肩井穴及手部（食、无名指）。",
+      o: "掐按肩井，同时捏住食、无名指伸摇，作为推拿结束手法。",
+      steps: [
+        "以一手食指掐按患儿肩井穴。",
+        "另一手捏住患儿食指、无名指，轻柔伸摇数次。",
+        "临床常简化为双手按揉肩井穴 3～5 次。"
+      ],
+      e: "开通气血、通调周身。",
+      m: "各种病症推拿结束时的收尾手法，久病更宜。",
+      x: ["**诸症推毕，以此法收之**（《幼科推拿秘书》）。", "推拿结束必用，故名总收法。"],
+      c: "掐按力度适中，勿伤锁骨；操作后嘱避风。"
+    }
+  ]
+};
+const COMPARE = {
+  direction: [
+    {
+      n: "五经（脾/肝/心/肺/肾）",
+      b: "向指根（向心）直推；旋推为补",
+      x: "向指尖（离心）直推",
+      e: "补：扶正培元；清：祛邪泻热",
+      m: "虚证用补；实证、热证用清",
+      t: "向心为补、离心为清"
+    },
+    {
+      n: "大肠",
+      b: "自指尖推向虎口（向指根）",
+      x: "自虎口推向指尖（离心）",
+      e: "补：温中涩肠止泻；清：清肠热、导积通便",
+      m: "虚寒腹泻用补；肠热便秘用清",
+      t: "向虎口为补、向指尖为清"
+    },
+    {
+      n: "七节骨",
+      b: "推上七节骨（龟尾 → 第4腰椎）",
+      x: "推下七节骨（第4腰椎 → 龟尾）",
+      e: "上推：温阳止泻；下推：泻热通便",
+      m: "虚寒泻、脱肛用上推；实热便秘用下推",
+      t: "上推为补、下推为泻"
+    },
+    {
+      n: "摩腹",
+      b: "逆时针方向环形抚摩",
+      x: "顺时针方向环形抚摩",
+      e: "补：健脾止泻；泻：消食导滞、通便",
+      m: "虚寒腹泻用逆时针；食积便秘用顺时针",
+      t: "逆补顺泻（主流教材口径）"
+    },
+    {
+      n: "揉脐",
+      b: "逆时针方向揉",
+      x: "顺时针方向揉",
+      e: "补：温阳散寒止泻；泻：消积导滞",
+      m: "虚寒腹泻 / 食积腹胀",
+      t: "同摩腹：逆补顺泻"
+    },
+    {
+      n: "脊柱（捏脊 / 推脊）",
+      b: "捏脊自下而上（常规），最后两遍“捏三提一”",
+      x: "推脊自上而下直推",
+      e: "捏脊：健脾和胃、培补元气；推脊：清热",
+      m: "疳积、厌食、体质虚弱 / 发热",
+      t: "捏脊向上为补、推脊向下能清"
+    },
+    {
+      n: "脾经",
+      b: "向指根直推，或旋推拇指螺纹面",
+      x: "向指尖直推",
+      e: "补：健脾益气、补气血；清：清热利湿、消食",
+      m: "脾虚、气血不足 / 湿热、食积",
+      t: "脾经宜补不宜清"
+    }
+  ],
+  coldhot: [
+    {
+      n: "三关",
+      nature: "温",
+      dir: "自腕向肘直推（推三关）",
+      e: "温阳散寒、补气行气、发汗解表",
+      use: "主治一切虚寒证；**非虚寒证慎用**"
+    },
+    {
+      n: "天河水",
+      nature: "凉（平和）",
+      dir: "自腕向肘直推（清天河水）；自内劳宫推至洪池（大清天河水）",
+      e: "清热解表、泻火除烦",
+      use: "外感发热首选，风寒、风热均可配；虚寒证慎用"
+    },
+    {
+      n: "六腑",
+      nature: "寒（大寒）",
+      dir: "自肘向腕直推（退六腑）",
+      e: "清热凉血、解毒",
+      use: "实热、高热、斑疹；**虚寒证忌用**"
+    }
+  ],
+  clear: [
+    {
+      group: "宜清不宜补",
+      points: "肝经、心经",
+      why: "肝常有余、心常有余，补之恐助火动风"
+    },
+    {
+      group: "宜补不宜清",
+      points: "脾经、肾经",
+      why: "脾常不足、肾常虚，宜培补不宜克伐"
+    },
+    {
+      group: "多用清、少用补",
+      points: "肺经",
+      why: "肺为娇脏，外感咳嗽多用清肺经"
+    },
+    {
+      group: "只清不补",
+      points: "天河水、六腑",
+      why: "专于清热，一般不用补法"
+    },
+    {
+      group: "补泻看方向",
+      points: "摩腹、七节骨、大肠、五经",
+      why: "同一穴位方向相反，作用相反，是考试高频陷阱"
+    }
+  ],
+  memo: [
+    "**止泻四法**：龟尾七节，摩腹揉脐 —— 虚寒腹泻加推上七节骨。",
+    "**退热三法**：清天河水、退六腑、推脊；高热实热重者用六腑。",
+    "**捏脊要点**：自下而上为补，最后两遍“捏三提一”激发经气。",
+    "**补泻总则**：旋推为补、直推为清；向心为补、离心为清。"
+  ]
+};
+
+const QUIZ = [
+  {
+    id: "q001", type: "single", cat: "location",
+    stem: "位于“两眉中间至前发际成一直线”的穴位是？",
+    options: ["坎宫", "太阳", "天门", "印堂"], answer: 2,
+    analysis: "天门在额部正中线，自印堂至前发际；坎宫在眉弓，印堂为两眉头中点，太阳在眉梢外。"
+  },
+  {
+    id: "q002", type: "single", cat: "location",
+    stem: "位于“眉梢与目外眦之间向后约1寸凹陷处”的穴位是？",
+    options: ["太阳", "印堂", "山根", "迎香"], answer: 0,
+    analysis: "太阳在眉梢与目外眦之间向后约1寸凹陷处，是外感四大手法之一。"
+  },
+  {
+    id: "q003", type: "single", cat: "location",
+    stem: "“第4腰椎至尾骨端成一直线”是哪个穴位？",
+    options: ["脊柱", "七节骨", "龟尾", "委中"], answer: 1,
+    analysis: "七节骨自第4腰椎（命门）至尾骨端；脊柱是大椎至龟尾；龟尾只是尾椎骨端一点。"
+  },
+  {
+    id: "q004", type: "single", cat: "location",
+    stem: "“腕横纹至肘横纹，前臂掌侧正中”是哪个穴位？",
+    options: ["三关", "六腑", "天河水", "总筋"], answer: 2,
+    analysis: "天河水在前臂掌侧正中；三关在桡侧，六腑在尺侧，总筋在腕横纹中点。"
+  },
+  {
+    id: "q005", type: "single", cat: "location",
+    stem: "“前臂桡侧，阳池至曲池成一直线”是哪个穴位？",
+    options: ["三关", "天河水", "六腑", "膊阳池"], answer: 0,
+    analysis: "三关在前臂桡侧（阳池至曲池），性温；六腑在尺侧，天河水在掌侧正中。"
+  },
+  {
+    id: "q006", type: "single", cat: "location",
+    stem: "“食指桡侧缘，指尖至虎口成一直线”是哪个穴位？",
+    options: ["小肠", "大肠", "胃经", "脾经"], answer: 1,
+    analysis: "大肠在食指桡侧缘；小肠在小指尺侧缘；脾经在拇指桡侧缘；胃经在拇指掌面近端。"
+  },
+  {
+    id: "q007", type: "single", cat: "location",
+    stem: "“手掌大鱼际平面”是哪个穴位？",
+    options: ["板门", "内劳宫", "小天心", "总筋"], answer: 0,
+    analysis: "板门在手掌大鱼际平面，是消食化积要穴；内劳宫在掌心，小天心在大小鱼际交接处。"
+  },
+  {
+    id: "q008", type: "single", cat: "location",
+    stem: "“掌后腕横纹中点”是哪个穴位？",
+    options: ["内劳宫", "总筋", "小天心", "一窝风"], answer: 1,
+    analysis: "总筋在掌后腕横纹中点；一窝风在手背腕横纹正中，内外相对。"
+  },
+  {
+    id: "q009", type: "single", cat: "location",
+    stem: "“手背腕横纹正中凹陷处”是哪个穴位？",
+    options: ["外劳宫", "膊阳池", "一窝风", "二人上马"], answer: 2,
+    analysis: "一窝风在手背腕横纹正中凹陷处，温中散寒、行气止痛。"
+  },
+  {
+    id: "q010", type: "single", cat: "location",
+    stem: "“两乳头连线中点，胸骨正中”是哪个穴位？",
+    options: ["天突", "中脘", "乳根", "膻中"], answer: 3,
+    analysis: "膻中在两乳头连线中点，为气机要穴；天突在胸骨上窝，中脘在脐上4寸。"
+  },
+  {
+    id: "q011", type: "single", cat: "location",
+    stem: "“脐旁2寸，左右各一”是哪个穴位？",
+    options: ["天枢", "丹田", "肚角", "中脘"], answer: 0,
+    analysis: "天枢在脐旁2寸，左右各一；丹田在脐下2～3寸，肚角在脐下2寸旁开2寸。"
+  },
+  {
+    id: "q012", type: "single", cat: "location",
+    stem: "“大椎与肩峰连线中点，肩部最高处”是哪个穴位？",
+    options: ["大椎", "风门", "肩井", "天柱骨"], answer: 2,
+    analysis: "肩井在大椎与肩峰连线中点，是总收法的收尾用穴。"
+  },
+  {
+    id: "q013", type: "single", cat: "location",
+    stem: "“内踝尖上3寸，胫骨内侧缘后际”是哪个穴位？",
+    options: ["三阴交", "足三里", "解溪", "委中"], answer: 0,
+    analysis: "三阴交在内踝尖上3寸、胫骨内侧缘后际；足三里在外膝眼下3寸。"
+  },
+  {
+    id: "q014", type: "single", cat: "location",
+    stem: "“外膝眼下3寸，胫骨前嵴外一横指”是哪个穴位？",
+    options: ["膝眼", "丰隆", "前承山", "足三里"], answer: 3,
+    analysis: "足三里在外膝眼下3寸、胫骨前嵴外一横指，是健脾保健要穴。"
+  },
+  {
+    id: "q015", type: "judge", cat: "location",
+    stem: "天门位于两眉中间至前发际成一直线。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。天门（攒竹）在额部正中线，开天门即由此自下而上交替直推。"
+  },
+  {
+    id: "q016", type: "judge", cat: "location",
+    stem: "天河水位于前臂尺侧，肘横纹至腕横纹成一直线。",
+    options: ["对", "错"], answer: 1,
+    analysis: "错误。前臂尺侧是六腑；天河水在前臂掌侧正中。"
+  },
+  {
+    id: "q017", type: "judge", cat: "location",
+    stem: "四横纹位于掌面食、中、无名、小指第一指间关节横纹处。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。四横纹在四指第一指间关节横纹，掐揉可消食导滞，为疳积要穴。"
+  },
+  {
+    id: "q018", type: "judge", cat: "location",
+    stem: "涌泉位于足底前1/3凹陷处。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。涌泉在足底屈足卷趾时足心最凹陷处，约当足底前1/3。"
+  },
+  {
+    id: "q019", type: "judge", cat: "location",
+    stem: "乳旁位于乳头直下第5肋间隙。",
+    options: ["对", "错"], answer: 1,
+    analysis: "错误。乳头直下第5肋间隙是乳根；乳旁在乳头旁开0.2寸。"
+  },
+  {
+    id: "q020", type: "judge", cat: "location",
+    stem: "七节骨位于第4腰椎至尾骨端成一直线。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。七节骨自第4腰椎（命门）至尾骨端，上推止泻、下推通便。"
+  }
+];
+QUIZ.push(
+  {
+    id: "q021", type: "single", cat: "method",
+    stem: "推三关的正确方向是？",
+    options: ["自肘向腕", "自腕向肘", "自指根向指尖", "自上而下"],
+    answer: 1,
+    analysis: "推三关自腕推向肘（向心方向），性温，能温阳散寒、发汗解表。"
+  },
+  {
+    id: "q022", type: "single", cat: "method",
+    stem: "退六腑的正确方向是？",
+    options: ["自腕向肘", "自内劳宫至洪池", "自肘向腕", "自下而上"],
+    answer: 2,
+    analysis: "退六腑自肘推向腕，性寒，能清热凉血解毒；方向与推三关相反。"
+  },
+  {
+    id: "q023", type: "single", cat: "method",
+    stem: "“推上七节骨”的操作是？",
+    options: ["自第4腰椎推向龟尾", "自龟尾推向第4腰椎", "自大椎推向龟尾", "自龟尾推向大椎"],
+    answer: 1,
+    analysis: "推上七节骨自龟尾向上推至第4腰椎，能温阳止泻；反向为推下七节骨。"
+  },
+  {
+    id: "q024", type: "single", cat: "method",
+    stem: "补大肠的正确操作是？",
+    options: ["自虎口推向指尖", "旋推掌心", "自指尖推向虎口", "自腕向肘推"],
+    answer: 2,
+    analysis: "补大肠自指尖推向虎口（向指根），能涩肠止泻；自虎口推向指尖为清大肠。"
+  },
+  {
+    id: "q025", type: "single", cat: "method",
+    stem: "清天河水的正确方向是？",
+    options: ["自肘向腕", "自腕向肘", "自内劳宫向小指根", "自曲池向总筋"],
+    answer: 1,
+    analysis: "清天河水自腕推向肘；自内劳宫推至洪池为大清天河水，清热力更强。"
+  },
+  {
+    id: "q026", type: "single", cat: "method",
+    stem: "捏脊的常规方向是？",
+    options: ["自上而下", "从左到右", "来回捏", "自下而上"],
+    answer: 3,
+    analysis: "捏脊常规自下而上，自龟尾捏至大椎，能健脾和胃、培补元气。"
+  },
+  {
+    id: "q027", type: "single", cat: "method",
+    stem: "推桥弓的正确做法是？",
+    options: ["只推一侧，自上而下", "两侧同时推", "自下而上推", "来回推"],
+    answer: 0,
+    analysis: "桥弓在胸锁乳突肌表面，只推一侧、自上而下，禁两侧同时推，以免影响颈动脉窦。"
+  },
+  {
+    id: "q028", type: "single", cat: "method",
+    stem: "拿肚角的操作次数一般为？",
+    options: ["3～5次", "30～50次", "100～300次", "越多越好"],
+    answer: 0,
+    analysis: "拿肚角刺激强，一般3～5次，不可过久，以患儿能耐受为度。"
+  },
+  {
+    id: "q029", type: "single", cat: "method",
+    stem: "推天柱骨的方向是？",
+    options: ["自下而上", "左右分推", "环形推", "自上而下"],
+    answer: 3,
+    analysis: "天柱骨自颈后发际正中至大椎，推法自上而下，能降逆止呕。"
+  },
+  {
+    id: "q030", type: "single", cat: "method",
+    stem: "水底捞明月的推运路线是？",
+    options: ["自小指根经掌小横纹至内劳宫", "自内劳宫至小指根", "自总筋至洪池", "自曲池至总筋"],
+    answer: 0,
+    analysis: "水底捞明月自小指根（水底）推运，经掌小横纹至内劳宫（明月），边推边吹凉气。"
+  },
+  {
+    id: "q031", type: "single", cat: "method",
+    stem: "打马过天河的弹打终点是？",
+    options: ["总筋", "曲池", "洪池", "内劳宫"],
+    answer: 2,
+    analysis: "打马过天河自总筋弹打至洪池（曲泽），边弹边吹凉气，10～20遍。"
+  },
+  {
+    id: "q032", type: "single", cat: "method",
+    stem: "黄蜂入洞的操作部位是？",
+    options: ["两耳尖", "两胁", "两鼻孔下缘", "肚脐"],
+    answer: 2,
+    analysis: "黄蜂入洞以食、中二指指端贴两鼻孔下缘揉动，能发汗解表、宣肺通窍。"
+  },
+  {
+    id: "q033", type: "single", cat: "method",
+    stem: "掐人中、掐老龙主要用于？",
+    options: ["健脾消食", "开窍急救", "温阳散寒", "清热利尿"],
+    answer: 1,
+    analysis: "人中、老龙均为开窍醒神、回阳救逆的急救要穴，用于昏厥、惊风。"
+  },
+  {
+    id: "q034", type: "single", cat: "method",
+    stem: "捏脊“捏三提一”一般用在？",
+    options: ["第一遍", "每一遍", "只做一遍", "最后两遍"],
+    answer: 3,
+    analysis: "捏脊一般3～5遍，最后两遍“捏三提一”，即每捏三下向上提一下，以激发经气。"
+  },
+  {
+    id: "q035", type: "judge", cat: "method",
+    stem: "推拿手法总则要求轻快柔和、平稳着实。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。“轻快柔和、平稳着实”是小儿推拿手法的总则。"
+  },
+  {
+    id: "q036", type: "judge", cat: "method",
+    stem: "推上七节骨能泻热通便。",
+    options: ["对", "错"], answer: 1,
+    analysis: "错误。推上七节骨温阳止泻，用于虚寒腹泻；泻热通便应推下七节骨。"
+  },
+  {
+    id: "q037", type: "judge", cat: "method",
+    stem: "水底捞明月操作时边推边吹凉气。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。水底捞明月蘸凉水推运，边推边吹凉气，以增强清热之力。"
+  },
+  {
+    id: "q038", type: "judge", cat: "method",
+    stem: "桥弓可以两侧同时推，以节省时间。",
+    options: ["对", "错"], answer: 1,
+    analysis: "错误。桥弓只推一侧、自上而下，两侧同时推可能影响颈动脉窦，属禁忌。"
+  },
+  {
+    id: "q039", type: "judge", cat: "method",
+    stem: "摩腹时手掌应带动皮下组织一起转动。",
+    options: ["对", "错"], answer: 1,
+    analysis: "错误。摩腹要轻贴腹壁、环形抚摩，不带动皮下组织；带动皮下组织的是揉法。"
+  },
+  {
+    id: "q040", type: "judge", cat: "method",
+    stem: "开璇玑的操作顺序是先推上七节骨，再分推胸腹。",
+    options: ["对", "错"], answer: 1,
+    analysis: "错误。开璇玑先分推璇玑、膻中，直推胸腹至小腹，再摩腹，最后推上七节骨。"
+  }
+);
+QUIZ.push(
+  {
+    id: "q041", type: "single", cat: "effect",
+    stem: "推三关的主要功效是？",
+    options: ["清热凉血", "温阳散寒", "消食导滞", "镇惊安神"],
+    answer: 1,
+    analysis: "推三关性温，能温阳散寒、补气行气、发汗解表，主治虚寒证。"
+  },
+  {
+    id: "q042", type: "single", cat: "effect",
+    stem: "清天河水的主要功效是？",
+    options: ["温阳散寒", "健脾止泻", "清热解表", "补肾益元"],
+    answer: 2,
+    analysis: "清天河水性凉平和，能清热解表、泻火除烦，是外感发热首选。"
+  },
+  {
+    id: "q043", type: "single", cat: "effect",
+    stem: "退六腑的主要功效是？",
+    options: ["清热凉血解毒", "温中散寒", "补气行气", "敛汗固表"],
+    answer: 0,
+    analysis: "退六腑性寒，能清热凉血、解毒，主治实热、高热。"
+  },
+  {
+    id: "q044", type: "single", cat: "effect",
+    stem: "揉板门的主要功效是？",
+    options: ["清热利尿", "健脾和胃、消食化滞", "镇惊开窍", "温阳止泻"],
+    answer: 1,
+    analysis: "板门在大鱼际，揉板门能健脾和胃、消食化滞，是消食要穴。"
+  },
+  {
+    id: "q045", type: "single", cat: "effect",
+    stem: "推上七节骨的主要功效是？",
+    options: ["泻热通便", "清热利尿", "温阳止泻", "发汗解表"],
+    answer: 2,
+    analysis: "推上七节骨自龟尾向上推，能温阳止泻，用于虚寒腹泻、久痢。"
+  },
+  {
+    id: "q046", type: "single", cat: "effect",
+    stem: "揉龟尾的主要功效是？",
+    options: ["调理大肠、止泻通便", "清热凉血", "温阳散寒", "安神定惊"],
+    answer: 0,
+    analysis: "龟尾能通调督脉、调理大肠，既能止泻又能通便，为止泻四法之一。"
+  },
+  {
+    id: "q047", type: "single", cat: "effect",
+    stem: "揉足三里的主要功效是？",
+    options: ["清热凉血", "发汗解表", "开窍醒神", "健脾和胃、强壮身体"],
+    answer: 3,
+    analysis: "揉足三里能健脾和胃、强壮身体，是小儿保健常用穴。"
+  },
+  {
+    id: "q048", type: "single", cat: "effect",
+    stem: "推涌泉的主要功效是？",
+    options: ["温阳散寒", "健脾消食", "升阳举陷", "引火归元、清热除烦"],
+    answer: 3,
+    analysis: "推涌泉能引火归元、清热除烦、安神，常用于发热、烦躁、夜啼。"
+  },
+  {
+    id: "q049", type: "single", cat: "effect",
+    stem: "揉脾俞的主要功效是？",
+    options: ["宣肺止咳", "健脾和胃、消食化积", "补肾益元", "清热利湿"],
+    answer: 1,
+    analysis: "脾俞在第11胸椎棘突下旁开1.5寸，揉脾俞能健脾和胃、消食化积。"
+  },
+  {
+    id: "q050", type: "single", cat: "effect",
+    stem: "揉肺俞的主要功效是？",
+    options: ["健脾消食", "温阳止泻", "宣肺理气、止咳化痰", "清心泻火"],
+    answer: 2,
+    analysis: "肺俞在第3胸椎棘突下旁开1.5寸，揉肺俞能宣肺理气、止咳化痰。"
+  },
+  {
+    id: "q051", type: "single", cat: "effect",
+    stem: "拿肩井的主要功效是？",
+    options: ["清热凉血", "健脾止泻", "发汗解表", "开通气血、通调周身"],
+    answer: 3,
+    analysis: "拿肩井能开通气血、通调一身气血，是总收法的收尾手法。"
+  },
+  {
+    id: "q052", type: "single", cat: "effect",
+    stem: "揉外劳宫的主要功效是？",
+    options: ["温阳散寒", "清热除烦", "消食导滞", "平肝熄风"],
+    answer: 0,
+    analysis: "外劳宫在手背正中，揉外劳宫能温阳散寒、升阳举陷，用于风寒、腹痛、脱肛。"
+  },
+  {
+    id: "q053", type: "single", cat: "effect",
+    stem: "掐老龙的主要功效是？",
+    options: ["健脾消食", "清热利尿", "开窍醒神", "温阳散寒"],
+    answer: 2,
+    analysis: "掐老龙能开窍醒神、回阳救逆，是惊风、昏厥的急救要穴。"
+  },
+  {
+    id: "q054", type: "single", cat: "effect",
+    stem: "清肝经的主要功效是？",
+    options: ["平肝泻火、镇惊熄风", "健脾益气", "宣肺止咳", "补肾益元"],
+    answer: 0,
+    analysis: "清肝经能平肝泻火、镇惊熄风，用于惊风、烦躁、目赤。"
+  },
+  {
+    id: "q055", type: "judge", cat: "effect",
+    stem: "揉肾顶主要用于自汗、盗汗。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。肾顶在小指顶端，揉肾顶能收敛元气、固表止汗。"
+  },
+  {
+    id: "q056", type: "judge", cat: "effect",
+    stem: "揉小天心能清热镇惊、安神定志。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。小天心在大小鱼际交接处，揉之清热镇惊、安神，常用于夜啼、惊风。"
+  },
+  {
+    id: "q057", type: "judge", cat: "effect",
+    stem: "推坎宫能温阳止泻。",
+    options: ["对", "错"], answer: 1,
+    analysis: "错误。推坎宫疏风解表、醒脑明目、止头痛；温阳止泻应推上七节骨。"
+  },
+  {
+    id: "q058", type: "judge", cat: "effect",
+    stem: "揉中脘主要用于健脾和胃、消食导滞。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。中脘在脐上4寸，揉中脘能健脾和胃、消食导滞、降逆。"
+  },
+  {
+    id: "q059", type: "judge", cat: "effect",
+    stem: "揉丹田能培元固本，常用于遗尿、久泻。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。丹田在脐下2～3寸，揉丹田能培元固本、温补下元。"
+  },
+  {
+    id: "q060", type: "judge", cat: "effect",
+    stem: "揉二人上马的主要功效是发汗解表。",
+    options: ["对", "错"], answer: 1,
+    analysis: "错误。揉二人上马能补肾滋阴、利水通淋、顺气散结；发汗解表要穴是二扇门。"
+  }
+);
+QUIZ.push(
+  {
+    id: "q061", type: "single", cat: "reinforce",
+    stem: "五经补泻的总原则是？",
+    options: ["向心为补、离心为清", "离心为补、向心为清", "顺时针为补", "一律用补"],
+    answer: 0,
+    analysis: "五经穴以方向定补泻：向指根（向心）直推为补，向指尖（离心）直推为清。"
+  },
+  {
+    id: "q062", type: "single", cat: "reinforce",
+    stem: "关于大肠的补泻，正确的是？",
+    options: ["向指尖推为补，向虎口推为清", "向虎口推为补，向指尖推为清", "旋推为补", "只有补法"],
+    answer: 1,
+    analysis: "补大肠自指尖推向虎口（向指根），能涩肠止泻；清大肠自虎口推向指尖，能清肠通便。"
+  },
+  {
+    id: "q063", type: "single", cat: "reinforce",
+    stem: "关于七节骨的补泻，正确的是？",
+    options: ["推上为泻、推下为补", "上下均为补", "推上为补、推下为泻", "上下均为泻"],
+    answer: 2,
+    analysis: "推上七节骨温阳止泻为补，推下七节骨泻热通便为泻，方向决定补泻。"
+  },
+  {
+    id: "q064", type: "single", cat: "reinforce",
+    stem: "摩腹的补泻方向是？",
+    options: ["顺时针为补、逆时针为泻", "向上为补", "逆时针为补、顺时针为泻", "向下为补"],
+    answer: 2,
+    analysis: "按主流教材口径，摩腹逆时针为补（健脾止泻），顺时针为泻（消食通便）；部分院校表述不同，以课堂为准。"
+  },
+  {
+    id: "q065", type: "single", cat: "reinforce",
+    stem: "下列穴位中，属于“宜清不宜补”的是？",
+    options: ["脾经", "肾经", "心经", "丹田"],
+    answer: 2,
+    analysis: "心经、肝经宜清不宜补（心常有余、肝常有余）；脾经、肾经宜补不宜清。"
+  },
+  {
+    id: "q066", type: "single", cat: "reinforce",
+    stem: "下列穴位中，属于“宜补不宜清”的是？",
+    options: ["肝经", "心经", "天河水", "脾经"],
+    answer: 3,
+    analysis: "脾经宜补不宜清（脾常不足），肾经亦然；肝经、心经宜清不宜补。"
+  },
+  {
+    id: "q067", type: "single", cat: "reinforce",
+    stem: "推三关的性味与主治是？",
+    options: ["性温，虚寒证", "性寒，实热证", "性凉，外感发热", "性平，食积"],
+    answer: 0,
+    analysis: "三关性温，能温阳散寒、补气行气、发汗解表；非虚寒证慎用。"
+  },
+  {
+    id: "q068", type: "single", cat: "reinforce",
+    stem: "退六腑的性味与主治是？",
+    options: ["性温，虚寒证", "性凉，虚热", "性平，食积", "性寒，实热证"],
+    answer: 3,
+    analysis: "六腑性寒，能清热凉血解毒，主治实热、高热；虚寒证忌用。"
+  },
+  {
+    id: "q069", type: "single", cat: "reinforce",
+    stem: "清天河水的性味是？",
+    options: ["大寒", "性温", "性凉平和", "性热"],
+    answer: 2,
+    analysis: "天河水性凉平和，清热而不伤阴，是外感发热的常用手法。"
+  },
+  {
+    id: "q070", type: "single", cat: "reinforce",
+    stem: "关于捏脊的补泻，正确的是？",
+    options: ["自下而上为补", "自上而下为补", "来回捏为补", "无补泻之分"],
+    answer: 0,
+    analysis: "捏脊自下而上为补，能健脾和胃、培补元气；推脊自上而下能清热。"
+  },
+  {
+    id: "q071", type: "single", cat: "reinforce",
+    stem: "推脊（自上而下）的主要作用是？",
+    options: ["温阳止泻", "补气", "清热", "安神"],
+    answer: 2,
+    analysis: "自上而下推脊能清热，多用于发热；温阳止泻应推上七节骨。"
+  },
+  {
+    id: "q072", type: "single", cat: "reinforce",
+    stem: "揉脐的补泻方向是？",
+    options: ["顺时针为补、逆时针为泻", "逆时针为补、顺时针为泻", "向上为补", "向下为泻"],
+    answer: 1,
+    analysis: "揉脐与摩腹一致：逆时针为补（温阳止泻），顺时针为泻（消积导滞）。"
+  },
+  {
+    id: "q073", type: "single", cat: "reinforce",
+    stem: "清大肠主治？",
+    options: ["肠热便秘", "虚寒腹泻", "遗尿", "呕吐"],
+    answer: 0,
+    analysis: "清大肠自虎口推向指尖，能清利肠热、导积通便，主治肠热便秘。"
+  },
+  {
+    id: "q074", type: "single", cat: "reinforce",
+    stem: "补大肠主治？",
+    options: ["肠热便秘", "虚寒腹泻", "高热", "惊风"],
+    answer: 1,
+    analysis: "补大肠自指尖推向虎口，能温中涩肠止泻，主治虚寒腹泻。"
+  },
+  {
+    id: "q075", type: "judge", cat: "reinforce",
+    stem: "脾经宜补不宜清，肾经也宜补不宜清。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。脾常不足、肾常虚，二经均以补法为主；肾经清法少用。"
+  },
+  {
+    id: "q076", type: "judge", cat: "reinforce",
+    stem: "心经宜清不宜补，肝经也宜清不宜补。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。心常有余、肝常有余，补之恐助火动风，故二经宜清不宜补。"
+  },
+  {
+    id: "q077", type: "judge", cat: "reinforce",
+    stem: "推三关性温，非虚寒证应慎用。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。三关性温，主治虚寒；实热证、阴虚证应慎用。"
+  },
+  {
+    id: "q078", type: "judge", cat: "reinforce",
+    stem: "退六腑性寒，虚寒证也可以放心使用。",
+    options: ["对", "错"], answer: 1,
+    analysis: "错误。六腑性寒，虚寒证忌用，以免损伤阳气。"
+  },
+  {
+    id: "q079", type: "judge", cat: "reinforce",
+    stem: "推下七节骨多用于虚寒腹泻。",
+    options: ["对", "错"], answer: 1,
+    analysis: "错误。推下七节骨泻热通便，用于实热便秘；虚寒腹泻应推上七节骨。"
+  },
+  {
+    id: "q080", type: "judge", cat: "reinforce",
+    stem: "补脾经能健脾胃、补气血。",
+    options: ["对", "错"], answer: 0,
+    analysis: "正确。补脾经（向指根直推或旋推）能健脾胃、补气血，是小儿常用补法。"
+  }
+);
+const MNEMONICS = [
+  {
+    id: "m1",
+    title: "手法总则",
+    lines: "轻快柔和，平稳着实；\n先轻后重，由浅入深。",
+    explain: "小儿肌肤娇嫩、脏腑清灵，手法宜轻巧；总则以“**轻快柔和、平稳着实**”八字为纲。"
+  },
+  {
+    id: "m2",
+    title: "外感四大手法",
+    lines: "开天门，推坎宫，\n揉太阳，揉耳后高骨。\n四法同用解表邪，\n发热鼻塞一起除。",
+    explain: "顺序固定，各 30～50 次；推拿后微汗为佳，注意避风。"
+  },
+  {
+    id: "m3",
+    title: "五经补泻与宜忌",
+    lines: "脾肝心肺肾，五指分五经；\n向心推为补，离心推为清；\n脾肾宜补不宜清，\n肝心宜清不宜补。",
+    explain: "五经以方向定补泻：**向指根为补、向指尖为清**。肺经临床多用清法、少用补法。"
+  },
+  {
+    id: "m4",
+    title: "三关 · 天河水 · 六腑",
+    lines: "三关性温热，虚寒发汗用它；\n天河水性凉，外感发热先清它；\n六腑性大寒，实热解毒靠退它。",
+    explain: "三关自腕向肘、天河水自腕向肘、六腑自肘向腕；**虚寒忌六腑，实热慎三关**。"
+  },
+  {
+    id: "m5",
+    title: "七节骨上下推",
+    lines: "推上七节骨，温阳止泻补；\n推下七节骨，泻热通便泻；\n虚寒莫下推，实热莫上推。",
+    explain: "七节骨自第 4 腰椎至尾骨端，**方向决定补泻**，是考官最爱设的方向题。"
+  },
+  {
+    id: "m6",
+    title: "止泻四法",
+    lines: "龟尾七节，摩腹揉脐。\n虚寒上推多补法，\n实热下推莫迟疑。",
+    explain: "四穴同用治腹泻：虚寒用推上七节骨、逆时针摩腹；实热用推下七节骨、顺时针摩腹。"
+  },
+  {
+    id: "m7",
+    title: "十二复式手法诀",
+    lines: "黄蜂入洞发汗，猿猴摘果截疟；\n双凤展翅祛寒，苍龙摆尾通便；\n飞经走气化痰，二龙戏珠调阴阳；\n水底捞月退热，打马天河清实热；\n开璇玑通三焦，搓摩胁肋理气；\n揉脐龟尾七节，总收拿肩井。",
+    explain: "按功效串记：发汗—截疟—祛寒—通便—化痰—调阴阳—退热—清热—通三焦—理气—止泻—收尾。"
+  },
+  {
+    id: "m8",
+    title: "捏脊要点",
+    lines: "自下而上捏三遍，\n捏三提一最后两；\n推脊自上而下清，\n方向颠倒效相反。",
+    explain: "捏脊自龟尾向上至大椎，最后两遍“捏三提一”；**推脊自上而下能清热**。"
+  },
+  {
+    id: "m9",
+    title: "头面定位速记",
+    lines: "眉间直上是天门，眉弓分推是坎宫；\n眉梢太阳耳后骨，鼻旁迎香沟人中；\n颈后发际天柱骨，乳突下陷耳后高。",
+    explain: "头面穴多依附骨性标志：印堂直上为天门，眉弓外推为坎宫，太阳在眉梢外，迎香在鼻翼旁。"
+  },
+  {
+    id: "m10",
+    title: "上肢五经定位",
+    lines: "脾在拇指桡侧缘，肝在食指掌面观；\n心在中指肺无名，肾在小指掌面间；\n食指桡侧是大肠，小指尺侧小肠连。",
+    explain: "五经均自指尖至指根成一直线；**向指根为补、向指尖为清**，方向不要记反。"
+  }
+];
+</script>
+<script>
+/* ================= 零基础增强数据 ================= */
+
+/* 三步找穴：参照物 → 量度 → 定点（仅覆盖考纲内穴位） */
+const LOC3 = {
+  tianmen: ["两眉中间（印堂）", "向上直到前发际", "两点之间的正中直线"],
+  kangong: ["眉头（眉心）", "沿眉毛上缘向眉梢", "左右各一条眉弓线"],
+  taiyang: ["眉梢与眼外角", "向后约 1 横指（1 寸）", "凹陷处"],
+  yintang: ["两眉头", "连线取中点", "两眉中间"],
+  shangen: ["两内眼角", "连线取中点", "鼻根最低处"],
+  renzhong: ["鼻下人中沟", "沟的上 1/3 与下 2/3 交界", "交界点"],
+  yingxiang: ["鼻翼外侧", "鼻翼外缘中点旁", "鼻唇沟里"],
+  yaguan: ["耳垂下方", "向下约 1 横指（1 寸）", "下颌角前上方凹陷"],
+  xiongmen: ["前发际正中", "向上约 2 横指（2 寸）", "额头正中、百会前"],
+  baihui: ["两耳尖", "向上连线到头顶", "两线交点"],
+  erhou: ["耳后凸起的骨头（乳突）", "向下摸到骨下缘", "凹陷处"],
+  fengchi: ["耳垂", "向后平移到枕骨下", "两条大筋之间的凹陷"],
+  tianzhu: ["后发际正中", "向下到大椎（低头最高骨突）", "这条直线"],
+  qiaogong: ["耳后翳风（耳垂后凹陷）", "沿脖子大筋向下到锁骨上窝", "这条斜线"],
+
+  tiantu: ["胸骨上端", "摸到锁骨中间的凹窝", "凹窝正中"],
+  danzhong: ["两乳头", "连线取中点", "胸骨正中"],
+  rugen: ["乳头", "垂直向下到第 5 肋间", "第 5、6 肋之间"],
+  rupang: ["乳头", "向外旁开 0.2 寸（约 2 毫米）", "乳头旁"],
+  xielei: ["腋下", "沿两胁向下到天枢（脐旁 2 寸）水平", "两胁这条带"],
+  zhongwan: ["肚脐与胸骨下端（剑突）", "连线取中点（脐上 4 寸）", "中点"],
+  fu: ["整个肚子", "以肚脐为中心", "全腹"],
+  qi: ["肚脐", "正中", "肚脐眼"],
+  tianshu: ["肚脐", "向左、右各量 2 寸（约 3 横指）", "脐旁两点"],
+  dantian: ["肚脐", "向下 2～3 寸（约 3～4 横指）", "小腹正中"],
+  dujiao: ["肚脐", "向下 2 寸、再向旁开 2 寸", "腹股沟上方大筋处"],
+
+  jianjing: ["大椎（低头颈后最高骨突）与肩峰（肩膀外端）", "连线取中点", "肩膀最高处"],
+  dazhui: ["低头时颈后最高骨突（第 7 颈椎）", "骨突正下方", "凹陷处"],
+  fengmen: ["第 2 胸椎棘突（第 7 颈椎向下数 2 个骨突）", "棘突下旁开 1.5 寸（约 2 横指）", "脊柱旁两点"],
+  feishu: ["第 3 胸椎棘突（第 7 颈椎向下数 3 个）", "棘突下旁开 1.5 寸", "脊柱旁"],
+  pishu: ["第 11 胸椎棘突（肩胛下角平第 7 胸椎，向下数 4 个）", "棘突下旁开 1.5 寸", "脊柱旁"],
+  shenshu: ["两侧髂嵴最高点连线（平第 4 腰椎）", "向上数 2 个骨突（到第 2 腰椎）", "棘突下旁开 1.5 寸"],
+  jizhu: ["大椎", "沿脊柱向下到龟尾", "整条脊柱直线"],
+  qijiegu: ["第 4 腰椎（两侧髂嵴最高点连线）", "向下到尾骨端", "腰骶正中直线"],
+  guiwei: ["尾骨", "摸到最末端", "尾骨尖"],
+
+  pijing: ["拇指", "靠外侧缘（桡侧，远离食指）", "指尖到指根这条线"],
+  ganjing: ["食指", "手掌面", "指尖到指根这条线"],
+  xinjing: ["中指", "手掌面", "指尖到指根"],
+  feijing: ["无名指", "手掌面", "指尖到指根"],
+  shenjing: ["小指", "手掌面", "指尖到指根"],
+  dachang: ["食指", "靠拇指那一侧（桡侧）", "指尖到虎口这条线"],
+  xiaochang: ["小指", "靠无名指那一侧（尺侧）", "指尖到指根"],
+  shending: ["小指", "最顶端", "指端螺纹面"],
+  sihengwen: ["手掌面四指（食、中、无名、小）", "每指第一指间关节", "四条横纹"],
+  zhangxiao: ["小指根部", "手掌根尺侧横纹尽头", "横纹头"],
+  weijing: ["拇指", "手掌面近掌端第 1 节", "指根横纹到掌指关节"],
+  banmen: ["大拇指根部", "手掌大鱼际（肉厚处）", "整个大鱼际平面"],
+  neilaogong: ["握拳", "中指尖点到掌心", "掌心偏第 3 掌骨"],
+  neibagua: ["掌心内劳宫", "到中指根横纹约 2/3 为半径", "画一个圆"],
+  xiaotianxin: ["手掌", "大鱼际与小鱼际交接", "交接处凹陷"],
+  zongjin: ["手掌后", "腕横纹正中", "腕横纹中点"],
+  fenshou: ["腕横纹", "两端（桡侧阳池、尺侧阴池）", "从总筋向两边分推"],
+  shixuan: ["十个手指尖", "距指甲约 0.1 寸", "指尖"],
+  laolong: ["中指", "最顶端、距指甲约 0.1 寸", "中指尖"],
+  ershanmen: ["手背中指根部", "掌指关节两侧", "两个凹陷"],
+  errenshangma: ["手背无名指、小指根部", "掌指关节后方", "两骨间凹陷"],
+  wailaogong: ["手背正中", "与掌心内劳宫相对", "手背中心"],
+  yiwofeng: ["手背手腕", "腕横纹正中", "凹陷处"],
+  boyangchi: ["手背腕横纹", "向上 3 寸（约 4 横指）", "尺桡骨之间"],
+  sanguan: ["前臂", "靠拇指一侧（桡侧）", "腕横纹到肘横纹"],
+  tianheshui: ["前臂", "手掌侧正中", "腕横纹到肘横纹"],
+  liufu: ["前臂", "靠小指一侧（尺侧）", "肘横纹到腕横纹"],
+
+  jimen: ["大腿内侧", "膝盖骨内上缘", "向上到腹股沟这条线"],
+  baichong: ["膝盖骨内上缘", "向上 2 寸（约 2 横指）", "肌肉丰厚处"],
+  xiyan: ["膝盖骨", "下缘、髌韧带两侧", "内外两个凹窝"],
+  zusanli: ["膝盖骨外下方凹陷（外膝眼）", "向下 3 寸（约 4 横指）", "胫骨外侧一横指"],
+  qianchengshan: ["小腿前面", "外膝眼到解溪连线中点", "胫骨前缘外侧"],
+  sanyinjiao: ["内踝尖", "向上 3 寸（约 4 横指）", "胫骨内侧缘后方"],
+  jiexi: ["脚腕前面", "踝关节横纹中点", "两条筋之间"],
+  dadun: ["大脚趾", "外侧指甲角旁 0.1 寸", "指甲角外"],
+  fenglong: ["外踝尖", "向上 8 寸（约 10 横指）", "胫骨外侧两横指"],
+  weizhong: ["膝盖后", "腘窝横纹", "横纹中点"],
+  houchengshan: ["小腿后面", "腓肠肌下缘凹陷", "小腿肚下方"],
+  pucan: ["外踝后下方", "昆仑直下", "跟骨外侧凹陷"],
+  kunlun: ["外踝尖与跟腱", "两者之间", "凹陷处"],
+  yongquan: ["脚底", "屈脚趾时足心最凹处", "足底前 1/3"]
+};
+
+/* 考点星级：★★★必考、★★常考、★了解 */
+const STAR3 = new Set([
+  "b-method", "b-tonify", "b-exterior",
+  "tianmen", "kangong", "taiyang", "erhou",
+  "danzhong", "zhongwan", "fu", "qi",
+  "jianjing", "feishu", "jizhu", "qijiegu", "guiwei",
+  "pijing", "ganjing", "xinjing", "feijing", "dachang", "banmen",
+  "sanguan", "tianheshui", "liufu",
+  "huangfengrudong", "shuidilaomingyue", "kaixuanji", "zongshoufa",
+  "erlongxizhu", "damaguotianhe", "anxianzoucuomo", "rouqijiegu"
+]);
+const STAR1 = new Set([
+  "qiaogong", "shangen", "yaguan", "xiongmen", "rugen", "rupang",
+  "shixuan", "jimen", "baichong", "xiyan", "qianchengshan", "jiexi",
+  "dadun", "weizhong", "pucan", "kunlun", "b-media"
+]);
+
+/* 补泻易错：病症对应 + 正误对比 */
+const CORRECTIONS = {
+  taiyang: [
+    { s: "外感表实头痛", ok: "向耳方向运（泻）", no: "向眼方向运（补）" },
+    { s: "外感表虚 / 内伤头痛", ok: "向眼方向运（补）", no: "向耳方向运（泻）" }
+  ],
+  fu: [{ s: "腹泻 / 虚寒", ok: "逆时针摩腹（补）", no: "顺时针摩腹（泻）" }],
+  qi: [{ s: "腹泻 / 虚寒", ok: "逆时针揉脐（补）", no: "顺时针揉脐（泻）" }],
+  qijiegu: [
+    { s: "虚寒腹泻 / 脱肛", ok: "推上七节骨（补）", no: "推下七节骨（泻）" },
+    { s: "实热便秘", ok: "推下七节骨（泻）", no: "推上七节骨（补）" }
+  ],
+  dachang: [
+    { s: "虚寒腹泻", ok: "补大肠：向虎口推", no: "清大肠：向指尖推" },
+    { s: "肠热便秘", ok: "清大肠：向指尖推", no: "补大肠：向虎口推" }
+  ],
+  pijing: [{ s: "脾虚 / 消化不良", ok: "补脾经：向指根推", no: "清脾经：向指尖推（脾宜补不宜清）" }],
+  ganjing: [{ s: "惊风 / 烦躁 / 目赤", ok: "清肝经：向指尖推", no: "补肝经（肝宜清不宜补）" }],
+  xinjing: [{ s: "口舌生疮 / 夜啼", ok: "清心经：向指尖推", no: "补心经（心宜清不宜补）" }],
+  feijing: [{ s: "外感咳嗽 / 痰多", ok: "清肺经：向指尖推", no: "补肺经（肺多用清、少用补）" }],
+  shenjing: [{ s: "遗尿 / 久病体虚", ok: "补肾经：向指根推", no: "清肾经（肾宜补不宜清）" }],
+  sanguan: [{ s: "虚寒 / 无汗", ok: "推三关：自腕向肘", no: "实热证用三关（非虚寒慎用）" }],
+  tianheshui: [{ s: "外感发热", ok: "清天河水：自腕向肘", no: "虚寒证久推（性凉）" }],
+  liufu: [{ s: "实热 / 高热", ok: "退六腑：自肘向腕", no: "虚寒证用六腑（性寒忌用）" }],
+  jizhu: [{ s: "疳积 / 体虚", ok: "捏脊自下而上（补）", no: "推脊自上而下（清热，不用于虚寒）" }],
+  guiwei: [{ s: "腹泻", ok: "揉龟尾 + 推上七节骨", no: "只揉龟尾、不辨七节骨方向" }],
+  banmen: [
+    { s: "腹泻", ok: "板门推向腕横纹（止泻）", no: "横纹推向板门（止呕）" },
+    { s: "呕吐", ok: "横纹推向板门（止呕）", no: "板门推向腕横纹（止泻）" }
+  ],
+  neibagua: [{ s: "咳嗽痰多 / 食积", ok: "顺运内八卦（宽胸消食）", no: "逆运（降逆止呕，偏止呕）" }],
+  weijing: [{ s: "恶心呕吐 / 口臭", ok: "清胃经：向指尖", no: "补胃经（虚寒才用）" }],
+  xiaochang: [{ s: "小便短赤 / 泄泻", ok: "清小肠：向指尖", no: "补小肠（少用）" }]
+};
+
+/* 每个大模块一句速记口诀 */
+const GROUP_MNEMONICS = {
+  basic: "手法轻快稳，补泻看方向；介质先涂好，禁忌记心上。",
+  head: "天门坎宫太阳高，耳后高骨外感消。",
+  chest: "天突膻中理胸气，中脘摩腹止泻奇。",
+  back: "肩井收尾捏脊上，七节上推止泻良。",
+  upper: "脾肝心肺肾五指，向根为补向尖清。",
+  lower: "足三里健脾胃，涌泉引火归。",
+  compound: "黄蜂发汗猿猴疟，水底捞月退高热；开璇玑通三焦，总收肩井不可少。"
+};
+
+/* 专业术语的大白话注解（渲染时每个卡片内首次出现处自动加括号） */
+const GLOSSARY = {
+  "胸锁乳突肌": "脖子两侧转头时鼓起的筋",
+  "掌指关节": "手指根部的关节",
+  "指间关节": "手指中间的关节",
+  "腓肠肌": "小腿肚的肌肉",
+  "髌韧带": "膝盖骨下方的大筋",
+  "腹股沟": "大腿根与肚子交界的褶",
+  "同身寸": "用孩子自己的手指宽度量",
+  "平补平泻": "来回推，不偏补也不偏泻",
+  "发汗解表": "让孩子微微出汗，把外邪赶出去",
+  "向心推": "朝指根方向推，多为补",
+  "离心推": "朝指尖方向推，多为清",
+  "温阳散寒": "让身体暖起来，赶走寒气",
+  "消食导滞": "帮消食、把积滞排出去",
+  "升阳举陷": "把气往上提，治脱肛、遗尿",
+  "引火归元": "把上面的火引到下面",
+  "培元固本": "补身体的根本",
+  "泌别清浊": "把小便和大便分开",
+  "大鱼际": "大拇指根部肉厚处",
+  "小鱼际": "小指根部肉厚处",
+  "螺纹面": "指尖指纹处",
+  "爪甲角": "指甲边缘的角",
+  "腕横纹": "手腕弯折处的横纹",
+  "肘横纹": "手肘弯折处的横纹",
+  "前发际": "额头头发边缘",
+  "后发际": "后脑头发边缘",
+  "棘突下": "骨突正下方的凹陷",
+  "棘突": "脊柱正中摸到的骨突",
+  "桡侧": "大拇指这一侧",
+  "尺侧": "小指这一侧",
+  "内眦": "眼角靠鼻子的一侧",
+  "外眦": "眼角靠耳朵的一侧",
+  "掌根": "手掌靠近手腕处",
+  "腘窝": "膝盖后面的窝",
+  "髌骨": "膝盖骨",
+  "乳突": "耳后凸起的骨头",
+  "任脉": "身体前面正中线",
+  "督脉": "后背正中线",
+  "剑突": "胸骨下端的小尖骨",
+  "肋间隙": "两根肋骨之间的缝",
+  "斜方肌": "脖子到肩膀的大块肌肉",
+  "介质": "推拿时抹的粉、水或油",
+  "清热": "退热、去火",
+  "健脾和胃": "帮孩子消化吸收、把胃养好",
+  "镇惊": "安神、止惊",
+  "开窍": "唤醒、通鼻",
+  "涩肠止泻": "收住腹泻",
+  "向心": "朝指根、心脏方向",
+  "离心": "朝指尖方向",
+  "髂嵴": "骨盆两侧最高处的骨头",
+  "肩峰": "肩膀外侧最高点",
+  "内踝尖": "脚腕内侧凸起的骨头尖",
+  "外踝尖": "脚腕外侧凸起的骨头尖",
+  "跟腱": "脚后跟上方的大筋",
+  "胫骨": "小腿前面能摸到的硬骨",
+  "颈椎": "脖子上的脊椎骨",
+  "胸椎": "后背的脊椎骨",
+  "腰椎": "腰部的脊椎骨",
+  "尾骨": "脊柱最末端的小骨头",
+  "虎口": "大拇指与食指之间的凹窝",
+  "指根": "手指与手掌连接处",
+  "外膝眼": "膝盖骨外下方的凹窝"
+};
+const TERM_ORDER = Object.keys(GLOSSARY).sort(function (a, b) { return b.length - a.length; });
+/* ================= 考前入门 ================= */
+const INTRO = {
+  techniques: [
+    {
+      n: "推法", icon: "推", tag: "直线单向",
+      plain: "手指或手掌贴住皮肤，沿一条线朝一个方向推。",
+      key: "轻、快、直",
+      use: "头面、四肢、脊柱；如推三关、清天河水。",
+      note: "不要来回搓；方向反了，补泻就反。"
+    },
+    {
+      n: "揉法", icon: "揉", tag: "按住画圈",
+      plain: "指腹按住一个点，原地画小圈，带动皮下的肉一起动。",
+      key: "吸定、不滑",
+      use: "全身穴位；如揉足三里、揉肺俞。",
+      note: "手指不要在皮肤上滑来滑去。"
+    },
+    {
+      n: "摩法", icon: "摩", tag: "轻贴环摩",
+      plain: "手掌轻轻贴在皮肤上，画大圈抚摩，不带动皮下的肉。",
+      key: "轻、慢、贴",
+      use: "腹部；如摩腹、摩中脘。",
+      note: "摩腹方向决定补泻：逆补顺泻。"
+    },
+    {
+      n: "按法", icon: "按", tag: "垂直下压",
+      plain: "指腹对准穴位，垂直往下按，停一下再慢慢松开。",
+      key: "一按一松",
+      use: "全身穴位；如按百会、按足三里。",
+      note: "力度由轻到重，孩子能耐受为准。"
+    },
+    {
+      n: "掐法", icon: "掐", tag: "指甲轻掐",
+      plain: "用拇指指甲垂直掐穴位，刺激比较强，掐完要揉一揉。",
+      key: "少、快、揉后",
+      use: "急救、四横纹、十宣、老龙。",
+      note: "一般 3～5 次，别掐破皮；掐后必揉。"
+    }
+  ],
+  durations: [
+    { n: "推法 / 运法", dose: "100～300 次（约 1～3 分钟）", tip: "皮肤微红为度，方向别错" },
+    { n: "揉法 / 摩法", dose: "100～300 次，或 3～5 分钟", tip: "揉要带动皮下，摩只贴皮肤" },
+    { n: "按法 / 拿法", dose: "3～5 次，或 20～30 秒", tip: "一按一松；拿肩井 3～5 次" },
+    { n: "掐法 / 捣法", dose: "掐 3～5 次；捣 5～20 次", tip: "刺激强，掐后要揉" },
+    { n: "捏脊", dose: "3～5 遍", tip: "最后两遍“捏三提一”" },
+    { n: "复式手法", dose: "按步骤 30～100 次/遍", tip: "按顺序做完算一遍" }
+  ],
+  contra: [
+    "皮肤破损、湿疹渗液、骨折、急腹症、传染病、高热神昏、出血倾向：不做。",
+    "饭后不宜马上推拿，一般饭后 1 小时再做。",
+    "操作前修剪指甲、搓热双手；可蘸滑石粉、爽身粉等介质。",
+    "室内避风保暖，推拿后避风、忌生冷。",
+    "孩子哭闹剧烈、面色改变、精神差：立即停止，必要时就医。",
+    "高热不退、抽搐、呕吐不止：先就医，推拿只作辅助。",
+    "囟门未闭、脐疝、皮肤感染处：手法要轻或避开。",
+    "推拿是辅助调理，不能替代诊断和治疗。"
+  ],
+  steps: [
+    { n: "1 找参照物", d: "先找孩子身上好摸的标志：眉毛、耳垂、肚脐、膝盖骨、指根、骨突。" },
+    { n: "2 量距离", d: "用孩子自己的手指量“寸/横指”，不要用大人的手。" },
+    { n: "3 定点", d: "参照物 + 距离交汇处就是穴位；对照人体模型再确认一次。" }
+  ],
+  terms: ["桡侧", "尺侧", "向心推", "离心推", "棘突", "棘突下", "内眦", "外眦", "同身寸", "大鱼际", "掌根", "腘窝", "髌骨", "乳突", "介质"]
+};
+
+/* ================= 考前抢分速记 ================= */
+const SPRINT = {
+  laws: [
+    { k: "手法八字", v: "**轻快柔和、平稳着实**", tip: "轻、快、稳，别用蛮力" },
+    { k: "补泻总则", v: "**旋推为补，直推为清；向心为补，离心为清**", tip: "⚠ 向指根=补，向指尖=清" },
+    { k: "寒热三线", v: "三关**温**、天河水**凉**、六腑**寒**", tip: "⚠ 虚寒三关，实热六腑" },
+    { k: "介质", v: "**滑石粉、爽身粉、葱姜水、凉水、麻油**", tip: "皮肤湿可不加" },
+    { k: "禁忌", v: "**破皮、湿疹、骨折、急腹症、传染病、高热神昏、出血倾向**", tip: "⚠ 避风保暖，饭后不推" },
+    { k: "外感四大", v: "**开天门→推坎宫→揉太阳→掐揉耳后高骨**", tip: "⚠ 各 30～50 次，顺序别反" },
+    { k: "止泻四法", v: "**龟尾七节，摩腹揉脐**", tip: "⚠ 虚寒上推，实热下推" }
+  ],
+  compare: [
+    {
+      part: "头面", open: true, rows: [
+        { n: "太阳", b: "向眼方向运=补", x: "向耳方向运=泻", t: "外感表实头痛用泻" }
+      ]
+    },
+    {
+      part: "胸腹", rows: [
+        { n: "摩腹", b: "逆时针=补（止泻）", x: "顺时针=泻（通便）", t: "逆补顺泻" },
+        { n: "揉脐", b: "逆时针=补（止泻）", x: "顺时针=泻（消积）", t: "同摩腹" },
+        { n: "天枢", b: "双向调节", x: "腹泻、便秘都可用", t: "常配摩腹" }
+      ]
+    },
+    {
+      part: "腰背", rows: [
+        { n: "七节骨", b: "上推=补（止泻）", x: "下推=泻（通便）", t: "上补下泻" },
+        { n: "捏脊 / 推脊", b: "捏脊向上=补", x: "推脊向下=清", t: "方向别倒" },
+        { n: "龟尾", b: "止泻", x: "通便", t: "常配七节骨" }
+      ]
+    },
+    {
+      part: "上肢", open: true, rows: [
+        { n: "五经", b: "向指根=补", x: "向指尖=清", t: "脾肾宜补，肝心宜清" },
+        { n: "大肠", b: "向虎口=补（止泻）", x: "向指尖=清（通便）", t: "方向别反" },
+        { n: "脾经", b: "向指根=补", x: "向指尖=清", t: "脾宜补不宜清" },
+        { n: "肝经", b: "少用补", x: "向指尖=清", t: "肝宜清不宜补" },
+        { n: "心经", b: "少用补", x: "向指尖=清", t: "心宜清不宜补" },
+        { n: "肺经", b: "少用补", x: "向指尖=清", t: "肺多用清" },
+        { n: "肾经", b: "向指根=补", x: "少用清", t: "肾宜补不宜清" },
+        { n: "板门", b: "向腕横纹=止泻", x: "向拇指根=止呕", t: "方向治症相反" }
+      ]
+    },
+    {
+      part: "下肢", rows: [
+        { n: "足三里", b: "揉=保健", x: "—", t: "健脾和胃" },
+        { n: "涌泉", b: "推=引火归元", x: "—", t: "发热、夜啼" }
+      ]
+    }
+  ],
+  points: [
+    { part: "头面", ids: ["tianmen", "kangong", "taiyang", "erhou"] },
+    { part: "胸腹", ids: ["danzhong", "zhongwan", "fu", "qi", "tianshu"] },
+    { part: "腰背", ids: ["feishu", "jizhu", "qijiegu", "guiwei", "jianjing"] },
+    { part: "上肢", ids: ["pijing", "dachang", "feijing", "banmen", "sanguan", "tianheshui", "liufu"] },
+    { part: "下肢", ids: ["zusanli", "yongquan", "sanyinjiao"] }
+  ],
+  compoundIds: [
+    "huangfengrudong", "yuanhouzhaiguo", "shuangfengzhanchi", "canglongbaiwei",
+    "feijingzouqi", "erlongxizhu", "shuidilaomingyue", "damaguotianhe",
+    "kaixuanji", "anxianzoucuomo", "rouqijiegu", "zongshoufa"
+  ],
+  oral: [
+    {
+      q: "单穴题：定位 + 操作 + 功效 + 主治",
+      a: "先找参照物、再量距离、最后定点；操作说清方向、次数；功效说 2～3 个关键词；主治举 1～2 个病证；最后补一句注意。"
+    },
+    {
+      q: "复式手法题：先步骤，后功效",
+      a: "“本法共分几步：第一步……第二步……最后……”；再说功效、主治、注意。步骤顺序不能乱，尤其开璇玑、总收法。"
+    },
+    {
+      q: "补泻题：先辨证，再定方向",
+      a: "先辨虚寒还是实热；虚寒用补（向指根/上推/逆时针），实热用清泻（向指尖/下推/顺时针）；再说功效和主治。"
+    },
+    {
+      q: "急救/禁忌题：先停，再处理",
+      a: "先停止操作、保持呼吸道通畅；掐人中/老龙开窍；同时立即就医。禁忌证要能背出 5 条以上。"
+    }
+  ]
+};
+
+/* ================= 模型对照图例 ================= */
+const MODEL_VIEWS = [
+  {
+    id: "head-front", name: "头面正面", icon: "面", hint: "对照模型：脸面、头顶",
+    ids: ["tianmen", "kangong", "taiyang", "yintang", "shangen", "renzhong", "yingxiang", "yaguan", "xiongmen", "baihui"]
+  },
+  {
+    id: "neck-back", name: "颈项后背", icon: "颈", hint: "对照模型：耳后、颈后、上背",
+    ids: ["erhou", "fengchi", "tianzhu", "qiaogong", "dazhui"]
+  },
+  {
+    id: "chest-abdomen", name: "胸腹部", icon: "胸", hint: "对照模型：胸腹正面",
+    ids: ["tiantu", "danzhong", "rugen", "rupang", "xielei", "zhongwan", "fu", "qi", "tianshu", "dantian", "dujiao"]
+  },
+  {
+    id: "low-back", name: "腰背部", icon: "背", hint: "对照模型：肩背、腰骶",
+    ids: ["jianjing", "fengmen", "feishu", "pishu", "shenshu", "jizhu", "qijiegu", "guiwei"]
+  },
+  {
+    id: "upper-palm", name: "上肢掌面", icon: "掌", hint: "对照模型：手心、前臂掌侧",
+    ids: ["pijing", "ganjing", "xinjing", "feijing", "shenjing", "dachang", "xiaochang", "shending", "sihengwen", "zhangxiao", "weijing", "banmen", "neilaogong", "neibagua", "xiaotianxin", "zongjin", "fenshou", "shixuan", "laolong", "sanguan", "tianheshui"]
+  },
+  {
+    id: "upper-back", name: "上肢背面", icon: "手", hint: "对照模型：手背、前臂背侧",
+    ids: ["ershanmen", "errenshangma", "wailaogong", "yiwofeng", "boyangchi", "liufu"]
+  },
+  {
+    id: "lower-front", name: "下肢正面", icon: "腿", hint: "对照模型：腿前侧、足背/足底",
+    ids: ["jimen", "baichong", "xiyan", "zusanli", "qianchengshan", "sanyinjiao", "jiexi", "dadun", "fenglong", "yongquan"]
+  },
+  {
+    id: "lower-back", name: "下肢背面", icon: "足", hint: "对照模型：腿后侧、足跟",
+    ids: ["weizhong", "houchengshan", "pucan", "kunlun"]
+  }
+];
+
+/* ================= 常见病证推拿处方 ================= */
+const FORMULAS = [
+  {
+    id: "fenghan", name: "风寒感冒", tag: "外感 · 风寒",
+    diff: "发热轻、怕冷重、无汗、流清涕、苔薄白。",
+    principle: "疏风散寒，发汗解表。",
+    core: ["tianmen", "kangong", "taiyang", "erhou", "sanguan", "ershanmen"],
+    add: [
+      { t: "鼻塞", p: ["yingxiang"] },
+      { t: "咳嗽", p: ["feishu", "danzhong"] },
+      { t: "头痛", p: ["fengchi"] }
+    ],
+    mnemonic: "四大手法加三关，二扇发汗风寒散。"
+  },
+  {
+    id: "fengh", name: "风热感冒", tag: "外感 · 风热",
+    diff: "发热重、微汗、咽红、流黄涕、苔薄黄。",
+    principle: "疏风清热，解表。",
+    core: ["tianmen", "kangong", "taiyang", "erhou", "tianheshui", "feijing"],
+    add: [
+      { t: "咳嗽", p: ["feishu", "danzhong"] },
+      { t: "便秘", p: ["dachang"] },
+      { t: "头痛", p: ["fengchi"] }
+    ],
+    mnemonic: "四大手法加天河，风热咽红肺经清。"
+  },
+  {
+    id: "fever", name: "发热", tag: "发热 · 总论",
+    diff: "体温升高；先分风寒、风热、食积。",
+    principle: "清热解表，泻火除烦。",
+    core: ["tianmen", "kangong", "taiyang", "tianheshui", "liufu", "jizhu"],
+    add: [
+      { t: "风寒", p: ["sanguan"] },
+      { t: "食积", p: ["banmen", "fu"] },
+      { t: "惊厥", p: ["renzhong", "laolong"] }
+    ],
+    mnemonic: "天河六腑推脊背，发热三法记心间。"
+  },
+  {
+    id: "cough", name: "咳嗽", tag: "肺系 · 咳嗽",
+    diff: "咳嗽、痰多或干咳；再分风寒、风热。",
+    principle: "宣肺止咳，化痰。",
+    core: ["feijing", "feishu", "danzhong", "zhangxiao", "neibagua", "fenglong"],
+    add: [
+      { t: "风寒", p: ["sanguan"] },
+      { t: "风热", p: ["tianheshui"] },
+      { t: "食积", p: ["banmen"] }
+    ],
+    mnemonic: "肺经肺俞膻中揉，掌小横纹八卦走。"
+  },
+  {
+    id: "pixu-xie", name: "脾虚泄泻", tag: "泄泻 · 虚证",
+    diff: "久泻、便稀溏、食少、面色萎黄、舌淡。",
+    principle: "健脾益气，温阳止泻。",
+    core: ["pijing", "dachang", "qijiegu", "qi", "fu", "guiwei"],
+    add: [
+      { t: "腹痛", p: ["zhongwan", "dujiao"] },
+      { t: "脱肛", p: ["baihui"] },
+      { t: "呕吐", p: ["tianzhu"] }
+    ],
+    mnemonic: "补脾补肠上七节，摩腹揉脐龟尾接。"
+  },
+  {
+    id: "shire-xie", name: "湿热泄泻", tag: "泄泻 · 实证",
+    diff: "泻下急迫、色黄臭、肛门红、苔黄腻。",
+    principle: "清热利湿，和中止泻。",
+    core: ["pijing", "dachang", "xiaochang", "liufu", "qijiegu", "tianshu"],
+    add: [
+      { t: "发热", p: ["tianheshui"] },
+      { t: "腹痛", p: ["zhongwan"] }
+    ],
+    mnemonic: "清脾清肠清小肠，下推七节退六腑。"
+  },
+  {
+    id: "bianmi", name: "便秘", tag: "大肠 · 便秘",
+    diff: "大便干结、排便费力、腹胀、口臭。",
+    principle: "导滞通便。",
+    core: ["dachang", "boyangchi", "fu", "qijiegu", "guiwei", "tianshu"],
+    add: [
+      { t: "食积", p: ["banmen", "weijing"] },
+      { t: "气虚", p: ["pijing"] }
+    ],
+    mnemonic: "清肠阳池顺时针，下推七节便自通。"
+  },
+  {
+    id: "jizhi", name: "积滞", tag: "脾胃 · 积滞",
+    diff: "不思乳食、腹胀、嗳腐、大便酸臭、苔厚腻。",
+    principle: "消食导滞，理气和中。",
+    core: ["banmen", "weijing", "neibagua", "fu", "zhongwan", "sihengwen"],
+    add: [
+      { t: "腹胀", p: ["tianshu"] },
+      { t: "呕吐", p: ["tianzhu"] },
+      { t: "便秘", p: ["dachang"] }
+    ],
+    mnemonic: "板门胃经八卦摩，中脘四横积滞消。"
+  },
+  {
+    id: "yeti", name: "夜啼", tag: "心肝 · 夜啼",
+    diff: "夜间啼哭、烦躁、惊惕；分心热、惊恐、脾寒。",
+    principle: "安神定惊，清心除烦。",
+    core: ["xinjing", "ganjing", "xiaotianxin", "neilaogong", "tianheshui", "zongjin"],
+    add: [
+      { t: "惊吓", p: ["laolong"] },
+      { t: "脾虚", p: ["pijing"] }
+    ],
+    mnemonic: "心肝天心清天河，夜啼安神总筋和。"
+  }
+];
+
+</script>
+<script>
+"use strict";
+
+/* ================= 基础常量与索引 ================= */
+const CATS = { location: "定位匹配", method: "手法判断", effect: "功效选择", reinforce: "补泻辨析" };
+const CAT_ORDER = ["location", "method", "effect", "reinforce"];
+const TITLES = {
+  home: "小儿推拿 · 实操考点",
+  sprint: "考前抢分速记",
+  intro: "考前入门",
+  model: "模型对照图例",
+  formula: "病证推拿处方",
+  atlas: "考点速记",
+  compare: "补泻速查",
+  exam: "模拟考试",
+  wrong: "错题本",
+  tips: "操作口诀"
+};
+const STORAGE = { wrong: "xtn_wrong_v1", stats: "xtn_stats_v1" };
+const ATLAS_GROUPS = REGIONS.concat([COMPOUND]);
+const ITEM_BY_ID = {};
+const ITEM_GROUP = {};
+ATLAS_GROUPS.forEach(function (g) {
+  g.items.forEach(function (it) { ITEM_BY_ID[it.id] = it; ITEM_GROUP[it.id] = g.id; });
+});
+const QBYID = {};
+QUIZ.forEach(function (q) { QBYID[q.id] = q; });
+
+const state = {
+  route: "home",
+  atlasQuery: "",
+  atlasOpenGroups: new Set(["basic", "head"]),
+  atlasOpenPoints: new Set(),
+  atlasSearchClosed: new Set(),
+  globalQuery: "",
+  modelQuery: "",
+  formulaQuery: "",
+  exam: null
+};
+
+const memStore = {};
+let storageOK = true;
+
+/* ================= 小工具 ================= */
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (m) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+  });
+}
+function rich(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
+}
+
+function starOf(id) {
+  if (STAR3.has(id)) return 3;
+  if (STAR1.has(id)) return 1;
+  return 2;
+}
+function starsHtml(id) {
+  const s = starOf(id);
+  const label = s === 3 ? "必考" : s === 2 ? "常考" : "了解";
+  return '<span class="stars s' + s + '" title="' + label + '" aria-label="考点星级：' + label + '">' +
+    "★".repeat(s) + "</span>";
+}
+
+/* 术语第一次出现时加括号注解；同一个卡片内只注解一次 */
+function annotate(text, used) {
+  let out = String(text == null ? "" : text);
+  for (let t = 0; t < TERM_ORDER.length; t++) {
+    const term = TERM_ORDER[t];
+    if (used.has(term)) continue;
+    let open = -1;
+    for (let i = 0; i < out.length; i++) {
+      const ch = out[i];
+      if (ch === "（") { open = i; continue; }
+      if (ch === "）") { open = -1; continue; }
+      if (!out.startsWith(term, i)) continue;
+
+      if (open >= 0) {
+        const close = out.indexOf("）", i + term.length);
+        if (close < 0) { used.add(term); break; }
+        const inside = out.slice(open + 1, close);
+        if (inside.indexOf("，") >= 0 || inside.indexOf("：") >= 0) {
+          used.add(term);
+          break;
+        }
+        out = out.slice(0, close) + "，" + GLOSSARY[term] + out.slice(close);
+        used.add(term);
+        markSubTerms(term, used);
+        break;
+      }
+
+      const after = out.slice(i + term.length);
+      if (after.startsWith("（") || after.startsWith("(")) { used.add(term); break; }
+      out = out.slice(0, i + term.length) + "（" + GLOSSARY[term] + "）" + after;
+      used.add(term);
+      markSubTerms(term, used);
+      break;
+    }
+  }
+  return out;
+}
+function markSubTerms(term, used) {
+  for (let k = 0; k < TERM_ORDER.length; k++) {
+    if (TERM_ORDER[k] !== term && term.indexOf(TERM_ORDER[k]) >= 0) used.add(TERM_ORDER[k]);
+  }
+}
+function fmtTerm(text, used) { return rich(annotate(text, used)); }
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function fmtTime(ts) {
+  if (!ts) return "—";
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return "—";
+  const p = function (n) { return n < 10 ? "0" + n : "" + n; };
+  return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2300);
+}
+
+/* ================= 本地存储 ================= */
+function checkStorage() {
+  try {
+    localStorage.setItem("__xtn_test__", "1");
+    localStorage.removeItem("__xtn_test__");
+  } catch (e) {
+    storageOK = false;
+  }
+}
+function readStore(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const val = JSON.parse(raw);
+    return val == null ? fallback : val;
+  } catch (e) {
+    return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : fallback;
+  }
+}
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) {
+    storageOK = false;
+    memStore[key] = value;
+  }
+}
+function getWrong() {
+  const w = readStore(STORAGE.wrong, null);
+  if (!w || w.v !== 1 || !w.items || typeof w.items !== "object") return { v: 1, items: {} };
+  return w;
+}
+function addWrong(qid, choice) {
+  const w = getWrong();
+  const item = w.items[qid] || { n: 0, t: 0, c: "" };
+  item.n += 1;
+  item.t = Date.now();
+  item.c = choice === undefined || choice === null ? "" : String(choice);
+  w.items[qid] = item;
+  writeStore(STORAGE.wrong, w);
+}
+function removeWrong(qid) {
+  const w = getWrong();
+  delete w.items[qid];
+  writeStore(STORAGE.wrong, w);
+}
+function clearWrong() { writeStore(STORAGE.wrong, { v: 1, items: {} }); }
+function wrongIds() {
+  return Object.keys(getWrong().items).filter(function (id) { return !!QBYID[id]; });
+}
+function getStats() {
+  const s = readStore(STORAGE.stats, null);
+  if (!s || s.v !== 1) return { v: 1, attempts: 0, best: 0, last: null };
+  return s;
+}
+function recordExam(score) {
+  const s = getStats();
+  s.attempts = (s.attempts || 0) + 1;
+  s.best = Math.max(s.best || 0, score);
+  s.last = { score: score, ts: Date.now() };
+  writeStore(STORAGE.stats, s);
+}
+
+/* ================= 路由 ================= */
+function routeFromHash() {
+  const h = (location.hash || "").replace(/^#\/?/, "");
+  return ["home", "sprint", "intro", "model", "formula", "atlas", "compare", "exam", "wrong", "tips"].indexOf(h) >= 0 ? h : "home";
+}
+function navigate(route) {
+  if (state.exam && !state.exam.submitted && route !== "exam") {
+    if (!window.confirm("正在考试，离开将丢失本次作答，确定离开？")) return;
+    state.exam = null;
+  }
+  if (routeFromHash() === route) {
+    state.route = route;
+    renderRoute();
+    return;
+  }
+  location.hash = "#/" + route;
+}
+function onHashChange() {
+  const route = routeFromHash();
+  if (route !== "exam" && state.exam && !state.exam.submitted) {
+    state.exam = null;
+    showToast("已退出考试，本次作答未保存");
+  }
+  state.route = route;
+  renderRoute();
+}
+function renderRoute() {
+  const route = state.route;
+  const view = document.getElementById("view-" + route);
+  $$(".view").forEach(function (v) { v.classList.toggle("active", v === view); });
+  document.getElementById("topTitle").textContent = TITLES[route];
+  const back = document.getElementById("backBtn");
+  const isHome = route === "home";
+  back.classList.toggle("hide-vis", isHome);
+  back.setAttribute("aria-hidden", isHome ? "true" : "false");
+  back.tabIndex = isHome ? -1 : 0;
+  if (route === "home") renderHome();
+  else if (route === "sprint") renderSprint();
+  else if (route === "intro") renderIntro();
+  else if (route === "model") renderModel();
+  else if (route === "formula") renderFormula();
+  else if (route === "atlas") renderAtlas();
+  else if (route === "compare") renderCompare();
+  else if (route === "exam") renderExam();
+  else if (route === "wrong") renderWrong();
+  else if (route === "tips") renderTips();
+  window.scrollTo(0, 0);
+}
+
+/* ================= 首页 ================= */
+function renderHome() {
+  const best = getStats().best;
+  const wN = wrongIds().length;
+  const storageNote = storageOK ? "" :
+    '<p class="hint" style="margin-top:12px">当前浏览器禁用了本地存储，错题与成绩在刷新后会丢失，建议用 Chrome / Edge / Safari 打开。</p>';
+  document.getElementById("view-home").innerHTML =
+    '<section class="hero">' +
+      '<div class="seal" aria-hidden="true"><span>小儿</span><span>推拿</span></div>' +
+      '<h1>实操考点</h1>' +
+      '<p class="hero-sub">轻 快 柔 和 · 平 稳 着 实</p>' +
+      '<p class="hero-note">零基础友好版：75 穴 · 模型对照 · 9 个病证处方</p>' +
+    '</section>' +
+    '<button type="button" class="sprint-entry" data-nav="sprint" aria-label="打开考前抢分速记">' +
+      '<span class="seal-sm" aria-hidden="true">抢</span>' +
+      '<span><span class="sp-kicker">考 前 10 分 钟</span><strong>考前抢分速记</strong>' +
+      '<small>5 个模块 · 只看关键词 · 手机一屏速览</small></span>' +
+      '<span class="chev" aria-hidden="true">›</span>' +
+    '</button>' +
+    '<div class="global-search">' +
+      '<div class="search-box">' +
+        '<span class="search-icon" aria-hidden="true">⌕</span>' +
+        '<input class="search-input" id="globalSearch" type="search" autocomplete="off" ' +
+          'placeholder="搜穴位 / 病证，如：七节骨、风寒感冒" value="' + esc(state.globalQuery) + '">' +
+      '</div>' +
+      '<div class="global-results" id="globalResults"></div>' +
+    '</div>' +
+
+    '<section class="home-section">' +
+      '<h2 class="home-section-title">学习</h2>' +
+      '<div class="nav-grid">' +
+        navTile("atlas", "记", "考点速记", "三步找穴 · 星级") +
+        navTile("intro", "入", "考前入门", "5 手法 · 时长 · 禁忌") +
+        navTile("model", "模", "模型图例", "8 个视角对照找穴") +
+        navTile("formula", "方", "病证处方", "9 个高频病证") +
+      '</div>' +
+    '</section>' +
+
+    '<section class="home-section">' +
+      '<h2 class="home-section-title">速查</h2>' +
+      '<div class="nav-grid">' +
+        navTile("compare", "泻", "补泻速查", "方向 · 寒热 · 宜忌") +
+        navTile("tips", "诀", "操作口诀", "考场高频口诀") +
+      '</div>' +
+    '</section>' +
+
+    '<section class="home-section">' +
+      '<h2 class="home-section-title">题目训练</h2>' +
+      '<div class="train-panel">' +
+        navCard("exam", "考", "模拟考试", "随机 20 题，自动判分并解析") +
+        navCard("wrong", "错", "错题本", "自动收录，反复练习到掌握") +
+      '</div>' +
+    '</section>' +
+
+    '<div class="stats-strip" aria-label="学习数据">' +
+      '<div><strong>' + QUIZ.length + '</strong><span>题库</span></div>' +
+      '<div><strong>' + wN + '</strong><span>错题</span></div>' +
+      '<div><strong>' + (best ? best : "—") + '</strong><span>最高分</span></div>' +
+    '</div>' +
+    storageNote +
+    '<p class="footnote">建议顺序：考前入门 → 考点速记 / 模型图例 → 病证处方 → 模拟考试 → 错题本<br>内容依据中医药院校规划教材《小儿推拿学》整理，仅供学习复习，不作诊疗依据。</p>';
+  renderGlobalResults();
+}
+function navTile(route, icon, title, desc) {
+  return '<button type="button" class="nav-tile" data-nav="' + route + '">' +
+    '<span class="tile-icon" aria-hidden="true">' + icon + '</span>' +
+    '<strong>' + title + '</strong><small>' + desc + '</small>' +
+  '</button>';
+}
+function navCard(route, icon, title, desc) {
+  return '<button type="button" class="nav-card" data-nav="' + route + '">' +
+    '<span class="nav-icon" aria-hidden="true">' + icon + '</span>' +
+    '<span class="nav-text"><strong>' + title + '</strong><small>' + desc + '</small></span>' +
+    '<span class="chev" aria-hidden="true">›</span>' +
+  '</button>';
+}
+
+/* ================= 考前入门 ================= */
+function renderIntro() {
+  const tech = INTRO.techniques.map(function (t) {
+    return '<article class="tech-card">' +
+      '<div class="tech-head"><span class="tech-icon" aria-hidden="true">' + t.icon + '</span>' +
+        '<strong>' + t.n + '</strong><span class="tech-tag">' + t.tag + '</span></div>' +
+      '<p class="tech-plain">' + rich(t.plain) + '</p>' +
+      '<p class="tech-meta"><b>关键：</b>' + rich(t.key) + '</p>' +
+      '<p class="tech-meta"><b>用在哪：</b>' + rich(t.use) + '</p>' +
+      '<p class="tech-meta"><b>别做错：</b>' + rich(t.note) + '</p>' +
+    '</article>';
+  }).join("");
+
+  const dose = INTRO.durations.map(function (d) {
+    return '<tr><td>' + d.n + '</td><td>' + rich(d.dose) + '</td><td>' + rich(d.tip) + '</td></tr>';
+  }).join("");
+
+  const steps = INTRO.steps.map(function (s) {
+    return '<div><b>' + s.n + '</b>' + rich(s.d) + '</div>';
+  }).join("");
+
+  const terms = INTRO.terms.map(function (t) {
+    return '<tr><td>' + t + '</td><td>' + rich(GLOSSARY[t] || "") + '</td></tr>';
+  }).join("");
+
+  const ex = LOC3.qijiegu;
+  const example = ex ? ('<p class="sp-note">例：七节骨 = 先找 <b>' + ex[0] + '</b> → 向下量到 <b>' + ex[1] + '</b> → 这条 <b>' + ex[2] + '</b>。</p>') : "";
+
+  document.getElementById("view-intro").innerHTML =
+    '<p class="intro-lead"><b>0 基础先看这一页：</b>先会 5 个动作，再学找穴。每个穴位卡片都按「<b>参照物 → 量度 → 定点</b>」拆好，对着人体模型就能摸。</p>' +
+    '<div class="stars-legend"><span><b class="stars s3">★★★</b> 必考</span><span><b class="stars">★★</b> 常考</span><span><b class="stars s1">★</b> 了解</span></div>' +
+
+    '<h2 class="section-title">1. 五个基础动作（大白话）</h2>' +
+    '<div class="tech-grid">' + tech + '</div>' +
+    '<p class="sp-note">拿法＝按下去再提起，考试里最常见的是“拿肩井”（总收法收尾）和“拿肚角”（腹痛）。</p>' +
+
+    '<h2 class="section-title">2. 单穴做多久（参考量）</h2>' +
+    '<div class="intro-table-wrap"><table class="intro-table">' +
+      '<thead><tr><th>手法</th><th>参考量</th><th>要点</th></tr></thead><tbody>' + dose + '</tbody></table></div>' +
+    '<p class="sp-note">以上为常用参考量；考试答“次数”比答“分钟”更稳。以皮肤微红、孩子能耐受为度，不追求越久越好。</p>' +
+
+    '<h2 class="section-title">3. 三步找穴（对照模型）</h2>' +
+    '<div class="steps3">' + steps + '</div>' + example +
+    '<p class="sp-note">所有穴位卡片都按这三步展示；搜索时也可直接搜“参照物”里的词，如“耳垂”“膝盖骨”。</p>' +
+
+    '<h2 class="section-title">4. 通用禁忌与注意</h2>' +
+    '<ul class="intro-list">' + INTRO.contra.map(function (x) { return "<li>" + rich(x) + "</li>"; }).join("") + '</ul>' +
+
+    '<h2 class="section-title">5. 术语大白话</h2>' +
+    '<div class="intro-table-wrap"><table class="intro-table">' +
+      '<thead><tr><th>术语</th><th>大白话</th></tr></thead><tbody>' + terms + '</tbody></table></div>' +
+    '<p class="sp-note">正文里这些词第一次出现时，会自动在括号里加解释，不用死记。</p>' +
+
+    '<div class="btn-row">' +
+      '<button type="button" class="btn" data-nav="atlas">去考点速记</button>' +
+      '<button type="button" class="btn ghost" data-nav="sprint">考前抢分速记</button>' +
+    '</div>' +
+    '<div class="footer">入门页只解释“怎么做、做多久、什么时候不能做”，不新增考纲外内容。</div>';
+}
+
+/* ================= 考前抢分速记 ================= */
+function renderSprint() {
+  const laws = SPRINT.laws.map(function (x) {
+    return '<div class="sp-law"><span class="sp-law-k">' + x.k + '</span>' +
+      '<span class="sp-law-v">' + rich(x.v) + '<span class="sp-law-tip">' + rich(x.tip) + '</span></span></div>';
+  }).join("");
+
+  const compare = SPRINT.compare.map(function (part) {
+    const rows = part.rows.map(function (r) {
+      return '<tr><td>' + r.n + '</td><td class="sp-b">' + rich(r.b) + '</td><td class="sp-x">' +
+        rich(r.x) + '</td><td>' + rich(r.t) + '</td></tr>';
+    }).join("");
+    return '<details class="sp-part"' + (part.open ? " open" : "") + '>' +
+      '<summary>' + part.part + ' <span class="tag ghost">' + part.rows.length + ' 条</span></summary>' +
+      '<div class="sp-table-wrap"><table class="sp-table">' +
+        '<thead><tr><th>穴位</th><th>补 / 止泻</th><th>泻 / 通便</th><th>记忆</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div></details>';
+  }).join("");
+
+  const points = SPRINT.points.map(function (part) {
+    const rows = part.ids.map(function (id) {
+      const it = ITEM_BY_ID[id];
+      if (!it) return "";
+      const loc = LOC3[id] ? LOC3[id][2] : (it.l || "");
+      return '<div class="sp-point">' +
+        '<div class="sp-point-head"><span class="sp-point-name">' + it.n + '</span>' + starsHtml(id) + '</div>' +
+        '<div class="sp-point-loc">定点：' + rich(loc) + '</div>' +
+        '<div class="sp-point-eff">' + rich(it.e) + '</div>' +
+      '</div>';
+    }).join("");
+    const opened = part.part === "头面" || part.part === "上肢" ? " open" : "";
+    return '<details class="sp-part"' + opened + '><summary>' + part.part + '</summary>' +
+      '<div class="sp-points">' + rows + '</div></details>';
+  }).join("");
+
+  const compound = SPRINT.compoundIds.map(function (id) {
+    const it = ITEM_BY_ID[id];
+    if (!it) return "";
+    return '<div class="sp-compound-row"><span class="sp-compound-name">' + it.n + '<br>' + starsHtml(id) + '</span>' +
+      '<span>' + rich(it.e) + '</span></div>';
+  }).join("");
+
+  const oral = SPRINT.oral.map(function (x) {
+    return '<div class="sp-oral"><b>' + x.q + '</b><p>' + rich(x.a) + '</p></div>';
+  }).join("");
+
+  document.getElementById("view-sprint").innerHTML =
+    '<div class="sprint-head"><h1>考前抢分速记</h1>' +
+      '<p>只看得分关键词，进考场前 10 分钟过一遍。完整解析回「考点速记」。</p></div>' +
+    '<div class="sprint-chips" role="tablist" aria-label="速记模块">' +
+      '<button type="button" class="chip" data-jump="sp-law">必背总则</button>' +
+      '<button type="button" class="chip" data-jump="sp-compare">补泻对照</button>' +
+      '<button type="button" class="chip" data-jump="sp-points">高频穴位</button>' +
+      '<button type="button" class="chip" data-jump="sp-compound">复式手法</button>' +
+      '<button type="button" class="chip" data-jump="sp-oral">口试模板</button>' +
+    '</div>' +
+
+    '<section class="sprint-module" id="sp-law"><h2><span>1</span>必背总则</h2>' +
+      '<div class="sp-card">' + laws + '</div></section>' +
+
+    '<section class="sprint-module" id="sp-compare"><h2><span>2</span>补泻对照表</h2>' +
+      '<p class="sp-note">先辨寒热虚实，再看方向；红色是泻/通便，绿色是补/止泻。</p>' + compare + '</section>' +
+
+    '<section class="sprint-module" id="sp-points"><h2><span>3</span>高频穴位</h2>' +
+      '<p class="sp-note">只列定点与功效关键词，完整三步找穴回考点速记。</p>' + points + '</section>' +
+
+    '<section class="sprint-module" id="sp-compound"><h2><span>4</span>复式手法</h2>' +
+      '<div class="sp-card">' + compound + '</div></section>' +
+
+    '<section class="sprint-module" id="sp-oral"><h2><span>5</span>口试模板</h2>' +
+      '<p class="sp-note">不会组织语言时，按模板套：先定位，再操作，后功效，最后主治/注意。</p>' + oral + '</section>' +
+
+    '<div class="sp-actions">' +
+      '<button type="button" class="btn" data-nav="atlas">回完整考点</button>' +
+      '<button type="button" class="btn ghost" data-nav="intro">看零基础入门</button>' +
+    '</div>' +
+    '<div class="footer">本页为关键词索引，不替代完整考点；星级：★★★必考、★★常考、★了解。</div>';
+}
+
+/* ================= 全局搜索 / 跳转 ================= */
+function formulaMatches(f, q) {
+  const names = f.core.concat(f.add.reduce(function (a, x) { return a.concat(x.p); }, []))
+    .map(function (id) { const it = ITEM_BY_ID[id]; return it ? it.n : ""; }).join(" ");
+  const text = [f.name, f.tag, f.diff, f.principle, f.mnemonic, names,
+    f.add.map(function (x) { return x.t; }).join(" ")].join(" ").toLowerCase();
+  return text.indexOf(q) >= 0;
+}
+function globalSearch(q) {
+  const query = q.trim().toLowerCase();
+  if (!query) return [];
+  const results = [];
+
+  FORMULAS.forEach(function (f) {
+    if (formulaMatches(f, query)) {
+      results.push({ kind: "formula", id: f.id, title: f.name, sub: f.diff, rank: f.name.toLowerCase() === query ? 0 : 1 });
+    }
+  });
+
+  const pointHits = [];
+  ATLAS_GROUPS.forEach(function (g) {
+    g.items.forEach(function (it) {
+      if (!matchPoint(it, query)) return;
+      const loc = LOC3[it.id] ? LOC3[it.id][2] : (it.l || "");
+      pointHits.push({
+        kind: "point", id: it.id, title: it.n, sub: g.name + " · " + loc,
+        rank: it.n.toLowerCase() === query ? 0 : 2
+      });
+    });
+  });
+  pointHits.sort(function (a, b) { return a.rank - b.rank; });
+  results.push.apply(results, pointHits.slice(0, 6));
+
+  MODEL_VIEWS.forEach(function (v) {
+    if ((v.name + " " + v.hint).toLowerCase().indexOf(query) >= 0) {
+      results.push({ kind: "view", id: v.id, title: "模型 · " + v.name, sub: v.hint, rank: 3 });
+    }
+  });
+
+  results.sort(function (a, b) { return a.rank - b.rank; });
+  return results.slice(0, 10);
+}
+function renderGlobalResults() {
+  const box = document.getElementById("globalResults");
+  if (!box) return;
+  const q = state.globalQuery.trim();
+  if (!q) { box.innerHTML = ""; return; }
+  const rows = globalSearch(q);
+  if (!rows.length) {
+    box.innerHTML = '<div class="gr-empty">没有找到，试试穴位名或病证名，如「七节骨」「风寒感冒」。</div>';
+    return;
+  }
+  box.innerHTML = '<div class="gr-box">' + rows.map(function (r) {
+    const attr = r.kind === "formula" ? "data-open-formula" : r.kind === "view" ? "data-open-view" : "data-open-point";
+    const label = r.kind === "formula" ? "病证" : r.kind === "view" ? "模型" : "穴位";
+    return '<button type="button" class="gr-item" ' + attr + '="' + r.id + '">' +
+      '<span class="gr-type">' + label + '</span><strong>' + esc(r.title) + '</strong>' +
+      '<small>' + esc(r.sub) + '</small></button>';
+  }).join("") + "</div>";
+}
+function openAtlasPoint(id) {
+  const gid = ITEM_GROUP[id];
+  if (!gid) return;
+  state.atlasQuery = "";
+  state.atlasSearchClosed = new Set();
+  state.atlasOpenGroups.add(gid);
+  state.atlasOpenPoints.add(id);
+  navigate("atlas");
+  setTimeout(function () {
+    const el = document.querySelector('[data-point="' + id + '"]');
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: "center" });
+  }, 120);
+}
+function openFormula(id) {
+  state.formulaQuery = "";
+  navigate("formula");
+  setTimeout(function () {
+    const el = document.querySelector('[data-formula="' + id + '"]');
+    if (el) {
+      el.open = true;
+      if (el.scrollIntoView) el.scrollIntoView({ block: "start" });
+    }
+  }, 120);
+}
+function openModelView(id) {
+  state.modelQuery = "";
+  navigate("model");
+  setTimeout(function () {
+    const el = document.querySelector('[data-model-view="' + id + '"]');
+    if (el) {
+      el.open = true;
+      if (el.scrollIntoView) el.scrollIntoView({ block: "start" });
+    }
+  }, 120);
+}
+function focusModelView(id) {
+  if (state.modelQuery) {
+    state.modelQuery = "";
+    const input = document.getElementById("modelSearch");
+    if (input) input.value = "";
+    renderModelBody();
+  }
+  setTimeout(function () {
+    const el = document.querySelector('[data-model-view="' + id + '"]');
+    if (!el) return;
+    el.open = true;
+    if (el.scrollIntoView) el.scrollIntoView({ block: "start" });
+  }, 30);
+}
+
+/* ================= 模型对照图例 ================= */
+function modelFigureHtml() {
+  const front =
+    '<svg class="baby-svg" viewBox="0 0 200 290" role="img" aria-label="小儿模型正面示意图">' +
+      '<ellipse cx="100" cy="52" rx="33" ry="35" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.6"/>' +
+      '<ellipse cx="65" cy="58" rx="6" ry="8" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<ellipse cx="135" cy="58" rx="6" ry="8" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<circle cx="88" cy="52" r="2" fill="#5E3D24"/>' +
+      '<circle cx="112" cy="52" r="2" fill="#5E3D24"/>' +
+      '<path d="M91 64 Q100 70 109 64" fill="none" stroke="#C9A07A" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<rect x="92" y="83" width="16" height="13" rx="5" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<path d="M71 104 Q60 148 79 185 L121 185 Q140 148 129 104 Z" fill="#F7EEDD" stroke="#C9A07A" stroke-width="1.6"/>' +
+      '<path d="M74 112 Q52 140 49 174" stroke="#F7EEDD" stroke-width="16" fill="none" stroke-linecap="round"/>' +
+      '<path d="M126 112 Q148 140 151 174" stroke="#F7EEDD" stroke-width="16" fill="none" stroke-linecap="round"/>' +
+      '<path d="M74 112 Q52 140 49 174" stroke="#C9A07A" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M126 112 Q148 140 151 174" stroke="#C9A07A" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="48" cy="181" r="8" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<circle cx="152" cy="181" r="8" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<path d="M83 188 L77 242" stroke="#F7EEDD" stroke-width="16" fill="none" stroke-linecap="round"/>' +
+      '<path d="M117 188 L123 242" stroke="#F7EEDD" stroke-width="16" fill="none" stroke-linecap="round"/>' +
+      '<path d="M83 188 L77 242" stroke="#C9A07A" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M117 188 L123 242" stroke="#C9A07A" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="74" cy="250" rx="13" ry="7" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<ellipse cx="126" cy="250" rx="13" ry="7" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<circle cx="100" cy="176" r="2.5" fill="#B23A2E"/>' +
+      '<g class="hs" data-model-jump="head-front"><title>头面正面</title>' +
+        '<ellipse class="hs-shape" cx="100" cy="52" rx="41" ry="43"/>' +
+        '<rect class="hs-pill" x="61" y="3" width="78" height="20" rx="6"/>' +
+        '<text class="hs-text" x="100" y="17" text-anchor="middle">头面</text>' +
+      '</g>' +
+      '<g class="hs" data-model-jump="chest-abdomen"><title>胸腹部</title>' +
+        '<path class="hs-shape" d="M71 104 Q60 148 79 185 L121 185 Q140 148 129 104 Z"/>' +
+        '<rect class="hs-pill" x="72" y="137" width="56" height="20" rx="6"/>' +
+        '<text class="hs-text" x="100" y="151" text-anchor="middle">胸腹</text>' +
+      '</g>' +
+      '<g class="hs" data-model-jump="upper-palm"><title>上肢掌面</title>' +
+        '<rect class="hs-shape" x="38" y="108" width="27" height="82" rx="12"/>' +
+        '<rect class="hs-pill" x="1" y="194" width="58" height="20" rx="6"/>' +
+        '<text class="hs-text" x="30" y="208" text-anchor="middle">掌面</text>' +
+      '</g>' +
+      '<g class="hs" data-model-jump="lower-front"><title>下肢正面</title>' +
+        '<path class="hs-shape" d="M66 188 L66 262 L134 262 L134 188 Z"/>' +
+        '<rect class="hs-pill" x="72" y="264" width="56" height="20" rx="6"/>' +
+        '<text class="hs-text" x="100" y="278" text-anchor="middle">下肢前</text>' +
+      '</g>' +
+    '</svg>';
+
+  const back =
+    '<svg class="baby-svg" viewBox="0 0 200 290" role="img" aria-label="小儿模型背面示意图">' +
+      '<ellipse cx="100" cy="52" rx="33" ry="35" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.6"/>' +
+      '<path d="M70 34 Q100 16 130 34" fill="none" stroke="#C9A07A" stroke-width="1.4"/>' +
+      '<ellipse cx="65" cy="58" rx="6" ry="8" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<ellipse cx="135" cy="58" rx="6" ry="8" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<rect x="92" y="83" width="16" height="13" rx="5" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<path d="M71 104 Q60 148 79 185 L121 185 Q140 148 129 104 Z" fill="#F7EEDD" stroke="#C9A07A" stroke-width="1.6"/>' +
+      '<path d="M74 112 Q52 140 49 174" stroke="#F7EEDD" stroke-width="16" fill="none" stroke-linecap="round"/>' +
+      '<path d="M126 112 Q148 140 151 174" stroke="#F7EEDD" stroke-width="16" fill="none" stroke-linecap="round"/>' +
+      '<path d="M74 112 Q52 140 49 174" stroke="#C9A07A" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M126 112 Q148 140 151 174" stroke="#C9A07A" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="48" cy="181" r="8" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<circle cx="152" cy="181" r="8" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<path d="M83 188 L77 242" stroke="#F7EEDD" stroke-width="16" fill="none" stroke-linecap="round"/>' +
+      '<path d="M117 188 L123 242" stroke="#F7EEDD" stroke-width="16" fill="none" stroke-linecap="round"/>' +
+      '<path d="M83 188 L77 242" stroke="#C9A07A" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M117 188 L123 242" stroke="#C9A07A" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="74" cy="250" rx="13" ry="7" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<ellipse cx="126" cy="250" rx="13" ry="7" fill="#F9E8D6" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<line x1="100" y1="100" x2="100" y2="240" stroke="#C9A07A" stroke-width="1.4" stroke-dasharray="3 3"/>' +
+      '<path d="M82 196 Q100 204 118 196" fill="none" stroke="#C9A07A" stroke-width="1.2"/>' +
+      '<g class="hs" data-model-jump="neck-back"><title>颈项后背</title>' +
+        '<ellipse class="hs-shape" cx="100" cy="52" rx="41" ry="43"/>' +
+        '<rect class="hs-pill" x="61" y="3" width="78" height="20" rx="6"/>' +
+        '<text class="hs-text" x="100" y="17" text-anchor="middle">颈项</text>' +
+      '</g>' +
+      '<g class="hs" data-model-jump="low-back"><title>腰背部</title>' +
+        '<path class="hs-shape" d="M71 104 Q60 148 79 185 L121 185 Q140 148 129 104 Z"/>' +
+        '<rect class="hs-pill" x="72" y="137" width="56" height="20" rx="6"/>' +
+        '<text class="hs-text" x="100" y="151" text-anchor="middle">腰背</text>' +
+      '</g>' +
+      '<g class="hs" data-model-jump="upper-back"><title>上肢背面</title>' +
+        '<rect class="hs-shape" x="137" y="108" width="27" height="82" rx="12"/>' +
+        '<rect class="hs-pill" x="143" y="194" width="56" height="20" rx="6"/>' +
+        '<text class="hs-text" x="171" y="208" text-anchor="middle">手背</text>' +
+      '</g>' +
+      '<g class="hs" data-model-jump="lower-back"><title>下肢背面</title>' +
+        '<path class="hs-shape" d="M66 188 L66 262 L134 262 L134 188 Z"/>' +
+        '<rect class="hs-pill" x="72" y="264" width="56" height="20" rx="6"/>' +
+        '<text class="hs-text" x="100" y="278" text-anchor="middle">下肢后</text>' +
+      '</g>' +
+    '</svg>';
+
+  const chips = MODEL_VIEWS.map(function (v) {
+    return '<button type="button" class="chip" data-model-jump="' + v.id + '">' + v.name + "</button>";
+  }).join("");
+
+  return '<div class="model-stage" aria-label="小儿模型正面与背面示意图">' +
+      '<div class="model-panel">' + front + '<h3>正面</h3></div>' +
+      '<div class="model-panel">' + back + '<h3>背面</h3></div>' +
+    '</div>' +
+    '<div class="model-chips">' + chips + '</div>' +
+    '<p class="model-caption">示意图只帮助认区域；点身体部位或下方视角，跳到对应卡片。精确位置以「三步找穴」为准。</p>';
+}
+function renderModel() {
+  document.getElementById("view-model").innerHTML =
+    '<div class="toolbar"><div class="search-box">' +
+      '<span class="search-icon" aria-hidden="true">⌕</span>' +
+      '<input class="search-input" id="modelSearch" type="search" autocomplete="off" ' +
+        'placeholder="搜模型上的穴位，如：七节骨、太阳" value="' + esc(state.modelQuery) + '">' +
+    '</div></div>' +
+    modelFigureHtml() +
+    '<div class="count-line" id="modelCount"></div>' +
+    '<div id="modelBody"></div>' +
+    '<div class="footer">按 8 个模型视角分组；★★★必考标红，补泻易错附红框。全部来自考纲内 75 个穴位。</div>';
+  renderModelBody();
+}
+function renderModelBody() {
+  const body = document.getElementById("modelBody");
+  const countEl = document.getElementById("modelCount");
+  if (!body) return;
+  const q = state.modelQuery.trim().toLowerCase();
+  let total = 0;
+  const html = MODEL_VIEWS.map(function (v) {
+    const items = v.ids.map(function (id) { return ITEM_BY_ID[id]; }).filter(function (it) {
+      return it && (!q || matchPoint(it, q));
+    });
+    if (!items.length) return "";
+    total += items.length;
+    const open = q ? true : v.id === "head-front";
+    const points = items.map(function (it) {
+      const must = starOf(it.id) === 3;
+      const used = new Set();
+      const loc = LOC3[it.id]
+        ? "模型上先找" + LOC3[it.id][0] + "；" + LOC3[it.id][1] + "；这里就是" + LOC3[it.id][2]
+        : (it.l || "");
+      const corr = CORRECTIONS[it.id] && CORRECTIONS[it.id][0];
+      const warn = corr
+        ? '<div class="model-warn">⚠ ' + corr.s + '：' + rich(corr.ok) + "；别做：" + rich(corr.no) + "</div>"
+        : "";
+      return '<div class="model-point' + (q ? " match" : "") + '">' +
+        '<div class="model-point-head"><span class="model-point-name' + (must ? " must" : "") + '">' + it.n + "</span>" +
+        starsHtml(it.id) + "</div>" +
+        '<div class="model-point-loc">' + fmtTerm(loc, used) + "</div>" + warn +
+      "</div>";
+    }).join("");
+    return '<details class="model-view" data-model-view="' + v.id + '"' + (open ? " open" : "") + ">" +
+      '<summary><span class="mv-icon" aria-hidden="true">' + v.icon + "</span>" + v.name +
+      '<span class="mv-hint">' + v.hint + "</span></summary>" +
+      '<div class="model-points">' + points + "</div></details>";
+  }).join("");
+  countEl.innerHTML = q
+    ? '命中 <b>' + total + '</b> 个穴位'
+    : '共 8 个模型视角 · <b>' + total + '</b> 个考纲穴位';
+  body.innerHTML = html || '<div class="empty"><span class="empty-mark">无</span>没有匹配的穴位，换个名字试试。</div>';
+  if (q) {
+    setTimeout(function () {
+      const first = document.querySelector("#modelBody .model-point.match");
+      if (first && first.scrollIntoView) first.scrollIntoView({ block: "center" });
+    }, 40);
+  }
+}
+
+/* ================= 常见病证处方 ================= */
+function renderFormula() {
+  document.getElementById("view-formula").innerHTML =
+    '<div class="toolbar"><div class="search-box">' +
+      '<span class="search-icon" aria-hidden="true">⌕</span>' +
+      '<input class="search-input" id="formulaSearch" type="search" autocomplete="off" ' +
+        'placeholder="搜病证或配穴，如：风寒、泄泻、七节骨" value="' + esc(state.formulaQuery) + '">' +
+    '</div></div>' +
+    '<div class="count-line" id="formulaCount"></div>' +
+    '<div id="formulaBody"></div>' +
+    '<div class="footer">处方为教材常用配穴，考试答题按「辨证→治则→主穴→加减→口诀」顺序说。点穴位可跳完整考点。</div>';
+  renderFormulaBody();
+}
+function formulaPointChip(id, star) {
+  const it = ITEM_BY_ID[id];
+  if (!it) return "";
+  return '<button type="button" class="fp' + (star ? " star" : "") + '" data-open-point="' + id + '">' +
+    (star ? "★ " : "") + it.n + "</button>";
+}
+function renderFormulaBody() {
+  const body = document.getElementById("formulaBody");
+  const countEl = document.getElementById("formulaCount");
+  if (!body) return;
+  const q = state.formulaQuery.trim().toLowerCase();
+  const items = FORMULAS.filter(function (f) { return !q || formulaMatches(f, q); });
+  countEl.innerHTML = q
+    ? '命中 <b>' + items.length + '</b> 个病证'
+    : '共 <b>' + FORMULAS.length + '</b> 个高频病证 · 点病证名展开';
+  if (!items.length) {
+    body.innerHTML = '<div class="empty"><span class="empty-mark">无</span>没有匹配的病证，试试「风寒感冒」「便秘」。</div>';
+    return;
+  }
+  body.innerHTML = items.map(function (f, idx) {
+    const used = new Set();
+    const core = f.core.map(function (id) { return formulaPointChip(id, true); }).join("");
+    const add = f.add.map(function (x) {
+      return '<div class="formula-add"><b>' + x.t + '：</b>' +
+        x.p.map(function (id) { return formulaPointChip(id, false); }).join("") + "</div>";
+    }).join("");
+    const open = !q && idx === 0;
+    return '<details class="formula-card" data-formula="' + f.id + '"' + (open ? " open" : "") + ">" +
+      '<summary>' + f.name + '<span class="tag">' + f.tag + "</span></summary>" +
+      '<div class="formula-body">' +
+        '<div class="formula-row"><span class="formula-label">辨证要点</span><p>' + fmtTerm(f.diff, used) + "</p></div>" +
+        '<div class="formula-row"><span class="formula-label">治疗原则</span><p>' + fmtTerm(f.principle, used) + "</p></div>" +
+        '<div class="formula-row"><span class="formula-label">核心主穴 · 必考</span><div class="formula-points">' + core + "</div></div>" +
+        '<div class="formula-row"><span class="formula-label">辨证加减</span>' + add + "</div>" +
+        '<div class="formula-mnemonic"><b>速记口诀</b> ' + rich(f.mnemonic) + "</div>" +
+      "</div></details>";
+  }).join("");
+  if (q) {
+    setTimeout(function () {
+      const first = document.querySelector("#formulaBody .formula-card");
+      if (first && first.scrollIntoView) first.scrollIntoView({ block: "start" });
+    }, 40);
+  }
+}
+
+/* ================= 考点速记 ================= */
+function renderAtlas() {
+  document.getElementById("view-atlas").innerHTML =
+    '<div class="toolbar">' +
+      '<div class="search-box">' +
+        '<span class="search-icon" aria-hidden="true">⌕</span>' +
+        '<input class="search-input" id="atlasSearch" type="search" autocomplete="off" ' +
+          'placeholder="搜穴位 / 定位 / 功效，如：七节骨" value="' + esc(state.atlasQuery) + '">' +
+      '</div>' +
+    '</div>' +
+    '<div class="count-line" id="atlasCount"></div>' +
+    '<div class="stars-legend"><span><b class="stars s3">★★★</b> 必考</span><span><b class="stars">★★</b> 常考</span><span><b class="stars s1">★</b> 了解</span></div>' +
+    '<div id="atlasBody"></div>' +
+    '<div class="footer">共 75 个穴位、12 个复式手法与 4 条基础总则。<br>每个穴位拆成「参照物 → 量度 → 定点」，可对照人体模型找穴。</div>';
+  renderAtlasBody();
+}
+function matchPoint(item, q) {
+  const l3 = (LOC3[item.id] || []).join("");
+  const hay = [item.n, item.a || "", item.l, l3, item.o || "", item.e || "", item.m || "",
+    (item.x || []).join(""), item.c || "", (item.steps || []).join("")].join(" ").toLowerCase();
+  return hay.indexOf(q) >= 0;
+}
+function renderAtlasBody() {
+  const body = document.getElementById("atlasBody");
+  const countEl = document.getElementById("atlasCount");
+  if (!body) return;
+  const q = state.atlasQuery.trim().toLowerCase();
+  let html = "";
+  let shown = 0;
+
+  if (q) {
+    const hits = [];
+    ATLAS_GROUPS.forEach(function (g) {
+      g.items.forEach(function (it) { if (matchPoint(it, q)) hits.push({ g: g, it: it }); });
+    });
+    shown = hits.length;
+    countEl.innerHTML = hits.length
+      ? '命中 <b>' + hits.length + '</b> 条，已自动展开'
+      : '没有找到相关条目，试试「七节骨」「捏脊」「三关」';
+    html = hits.length
+      ? hits.map(function (h) {
+          return cardHtml(h.it, h.g, !state.atlasSearchClosed.has(h.it.id), true);
+        }).join("")
+      : '<div class="empty"><span class="empty-mark">搜</span>换一个关键词试试，可搜索穴位名、部位、功效。</div>';
+    body.innerHTML = html;
+    return;
+  }
+
+  let allCount = 0;
+  ATLAS_GROUPS.forEach(function (g) { allCount += g.items.length; });
+  shown = allCount;
+  countEl.innerHTML = '共 <b>' + allCount + '</b> 条考点，点击分组展开 / 收起';
+  html = ATLAS_GROUPS.map(function (g) {
+    const open = state.atlasOpenGroups.has(g.id);
+    const cards = open ? g.items.map(function (it) {
+      return cardHtml(it, g, state.atlasOpenPoints.has(it.id), false);
+    }).join("") : "";
+    return '<section class="group">' +
+      '<button type="button" class="group-head" data-group="' + g.id + '" aria-expanded="' + open + '">' +
+        '<span class="g-name">' + g.name + '</span>' +
+        '<span class="g-count">' + g.items.length + '</span>' +
+        '<span class="g-desc">' + (g.desc || "") + '</span>' +
+        '<span class="chevron" aria-hidden="true">›</span>' +
+      '</button>' +
+      '<div class="group-mnemonic"><b>速记口诀</b> ' + (GROUP_MNEMONICS[g.id] || "") + '</div>' +
+      (open ? '<div class="group-body">' + cards + '</div>' : "") +
+    '</section>';
+  }).join("");
+  body.innerHTML = html;
+}
+function cardHtml(it, group, open, showGroupTag) {
+  const tag = showGroupTag ? '<span class="tag ghost">' + group.name + '</span>' : "";
+  const alias = it.a ? '<span class="card-alias">（' + it.a + '）</span>' : "";
+  const used = new Set();
+  let fields = "";
+  const loc3 = LOC3[it.id];
+  if (loc3) {
+    fields += '<div class="field"><span class="field-label">三步找穴</span><div class="loc-steps">' +
+      loc3.map(function (s, i) {
+        const label = ["参照物", "量度", "定点"][i];
+        return '<div class="loc-step"><b>' + label + '</b><span>' + fmtTerm(s, used) + '</span></div>';
+      }).join("") +
+      '</div><p class="loc-hint">对照人体模型：先找参照物 → 再量距离 → 最后定点</p></div>';
+  } else if (it.l) {
+    fields += fieldHtml("定位", fmtTerm(it.l, used));
+  }
+  if (it.o) fields += fieldHtml("操作", fmtTerm(it.o, used));
+  if (it.steps && it.steps.length) {
+    fields += '<div class="field"><span class="field-label">操作步骤</span><ol class="steps">' +
+      it.steps.map(function (s) { return "<li>" + fmtTerm(s, used) + "</li>"; }).join("") + "</ol></div>";
+  }
+  if (it.e) fields += fieldHtml(it.m ? "功效" : "功效主治", fmtTerm(it.e, used));
+  if (it.m) fields += fieldHtml("主治", fmtTerm(it.m, used));
+  const exam = (it.x && it.x.length)
+    ? '<div class="exam-block"><span class="field-label">高频考点</span><ul>' +
+      it.x.map(function (x) { return "<li>" + fmtTerm(x, used) + "</li>"; }).join("") + "</ul></div>"
+    : "";
+  const correction = correctionHtml(it.id);
+  const note = it.c
+    ? '<div class="note-block"><span class="field-label">注意事项</span><p>' + fmtTerm(it.c, used) + "</p></div>"
+    : "";
+  return '<article class="card">' +
+    '<button type="button" class="card-head" data-point="' + it.id + '" aria-expanded="' + open + '">' +
+      '<span class="card-name">' + it.n + '</span>' + starsHtml(it.id) + alias + tag +
+      '<span class="chevron" aria-hidden="true">›</span>' +
+    '</button>' +
+    (open ? '<div class="card-body">' + fields + exam + correction + note + "</div>" : "") +
+  "</article>";
+}
+function correctionHtml(id) {
+  const rows = CORRECTIONS[id];
+  if (!rows) return "";
+  return '<div class="correction-box">' +
+    '<div class="correction-title">⚠ 病症对应 · 正误对比</div>' +
+    rows.map(function (r) {
+      return '<div class="corr-row"><span class="corr-sym">' + r.s + '</span>' +
+        '<span class="corr-ok">✅ 正解：' + rich(r.ok) + '</span>' +
+        '<span class="corr-no">❌ 易错：' + rich(r.no) + '</span></div>';
+    }).join("") +
+  "</div>";
+}
+function fieldHtml(label, value) {
+  return '<div class="field"><span class="field-label">' + label + '</span><p>' + value + "</p></div>";
+}
+
+/* ================= 补泻速查 ================= */
+function renderCompare() {
+  const d = COMPARE.direction, c = COMPARE.coldhot, k = COMPARE.clear;
+  const dirRows = d.map(function (r) {
+    return "<tr><th>" + rich(r.n) + '</th><td class="bu">' + rich(r.b) + '</td><td class="xie">' + rich(r.x) +
+      "</td><td>" + rich(r.e) + "</td><td>" + rich(r.m) + "</td><td>" + rich(r.t) + "</td></tr>";
+  }).join("");
+  const coldRows = c.map(function (r) {
+    return "<tr><th>" + rich(r.n) + "</th><td>" + rich(r.nature) + "</td><td>" + rich(r.dir) +
+      "</td><td>" + rich(r.e) + "</td><td>" + rich(r.use) + "</td></tr>";
+  }).join("");
+  const clearRows = k.map(function (r) {
+    return "<tr><th>" + rich(r.group) + "</th><td>" + rich(r.points) + "</td><td>" + rich(r.why) + "</td></tr>";
+  }).join("");
+  const memo = COMPARE.memo.map(function (m) {
+    return "<div>" + rich(m) + "</div>";
+  }).join("");
+
+  document.getElementById("view-compare").innerHTML =
+    '<div class="chip-row" role="tablist" aria-label="速查分类">' +
+      '<button type="button" class="chip" data-jump="cmp-dir">方向 · 补泻</button>' +
+      '<button type="button" class="chip" data-jump="cmp-cold">寒热 · 三线</button>' +
+      '<button type="button" class="chip" data-jump="cmp-clear">宜清 · 宜补</button>' +
+    "</div>" +
+    '<p class="section-sub">考试最爱在这里设陷阱：先看方向，再看寒热，最后背宜忌。</p>' +
+
+    '<h2 class="section-title" id="cmp-dir">方向 · 补泻</h2>' +
+    '<div class="table-wrap"><table class="compare">' +
+      "<thead><tr><th>穴位 / 部位</th><th>补法</th><th>泻法</th><th>功效</th><th>主治</th><th>记忆句</th></tr></thead>" +
+      "<tbody>" + dirRows + "</tbody></table></div>" +
+    '<div class="legend"><span><i class="l-bu"></i>补法</span><span><i class="l-xie"></i>泻法</span><span>表格可左右滑动</span></div>' +
+
+    '<h2 class="section-title" id="cmp-cold">寒热 · 三线</h2>' +
+    '<div class="table-wrap"><table class="compare">' +
+      "<thead><tr><th>穴位</th><th>属性</th><th>操作方向</th><th>功效</th><th>主治 / 禁忌</th></tr></thead>" +
+      "<tbody>" + coldRows + "</tbody></table></div>" +
+    '<p class="table-hint">口诀：三关温补、天河水平和、六腑大寒；虚寒用三关，实热用六腑，一般发热先清天河水。</p>' +
+
+    '<h2 class="section-title" id="cmp-clear">宜清 · 宜补</h2>' +
+    '<div class="table-wrap"><table class="compare" style="min-width:520px">' +
+      "<thead><tr><th>类别</th><th>穴位</th><th>依据</th></tr></thead>" +
+      "<tbody>" + clearRows + "</tbody></table></div>" +
+    '<div class="remember">' + memo + "</div>" +
+    '<div class="footer">摩腹方向各院校教材表述略有差异：本工具采用「逆时针为补、顺时针为泻」的主流教材口径，<br>做题时以任课老师课堂讲授为准。</div>';
+}
+
+/* ================= 模拟考试 ================= */
+function drawQuestionIds() {
+  const singles = { location: [], method: [], effect: [], reinforce: [] };
+  const judges = { location: [], method: [], effect: [], reinforce: [] };
+  QUIZ.forEach(function (q) {
+    const bucket = q.type === "judge" ? judges : singles;
+    if (bucket[q.cat]) bucket[q.cat].push(q.id);
+  });
+  const sq = { location: 4, method: 4, effect: 3, reinforce: 3 };
+  const jq = { location: 2, method: 2, effect: 1, reinforce: 1 };
+  let ids = [];
+  CAT_ORDER.forEach(function (cat) {
+    ids = ids.concat(shuffle(singles[cat]).slice(0, sq[cat]));
+    ids = ids.concat(shuffle(judges[cat]).slice(0, jq[cat]));
+  });
+  if (ids.length < 20) {
+    const rest = shuffle(QUIZ.map(function (q) { return q.id; }).filter(function (id) {
+      return ids.indexOf(id) < 0;
+    }));
+    ids = ids.concat(rest.slice(0, 20 - ids.length));
+  }
+  return shuffle(ids);
+}
+function startExam(mode, ids) {
+  if (!ids || !ids.length) { showToast("题库为空，无法开始"); return; }
+  state.exam = { mode: mode, ids: ids.slice(), answers: {}, index: 0, submitted: false, result: null };
+  renderExam();
+  window.scrollTo(0, 0);
+}
+function renderExam() {
+  const view = document.getElementById("view-exam");
+  if (!view) return;
+  const ex = state.exam;
+  if (!ex) { view.innerHTML = examIntroHtml(); return; }
+  if (ex.submitted) { view.innerHTML = resultHtml(ex); return; }
+  view.innerHTML = questionHtml(ex);
+}
+function examIntroHtml() {
+  const stats = getStats();
+  const last = stats.last
+    ? "上次成绩：<b>" + stats.last.score + " 分</b>（" + fmtTime(stats.last.ts) + "）"
+    : "还没有模考记录，先热身一次。";
+  return '<div class="panel exam-intro">' +
+    "<h2>模拟考试</h2>" +
+    '<p>从 <b>' + QUIZ.length + '</b> 道题库中随机抽 <b>20</b> 题，覆盖定位、手法、功效、补泻四类考点。</p>' +
+    '<ul class="rules">' +
+      "<li>14 道单选题 + 6 道判断题，每题 5 分，满分 100 分</li>" +
+      "<li>可随时跳题、改答案，交卷后统一判分</li>" +
+      "<li>答错的题自动收入错题本，便于反复巩固</li>" +
+    "</ul>" +
+    '<p class="hint">' + (storageOK ? "成绩与错题会保存在本机浏览器。" : "本地存储不可用，本次成绩刷新后会丢失。") + "</p>" +
+    '<div class="btn-row"><button type="button" class="btn block" data-act="start">开始考试</button></div>' +
+    '<p class="hint">' + last + "</p>" +
+  "</div>";
+}
+function questionHtml(ex) {
+  const q = QBYID[ex.ids[ex.index]];
+  const chosen = ex.answers[q.id];
+  const n = ex.ids.length;
+  const pct = Math.round((ex.index + 1) / n * 100);
+  const answered = ex.ids.filter(function (id) { return ex.answers[id] !== undefined; }).length;
+  const opts = q.options.map(function (o, i) {
+    const on = chosen === i;
+    return '<button type="button" class="option' + (on ? " selected" : "") + '" data-opt="' + i +
+      '" aria-pressed="' + on + '">' +
+      '<span class="opt-key">' + String.fromCharCode(65 + i) + "</span>" +
+      '<span class="opt-text">' + rich(o) + "</span></button>";
+  }).join("");
+  const sheet = ex.ids.map(function (id, i) {
+    const cls = (ex.answers[id] !== undefined ? " done" : "") + (i === ex.index ? " current" : "");
+    return '<button type="button" class="sheet-cell' + cls + '" data-goto="' + i + '">' + (i + 1) + "</button>";
+  }).join("");
+  return '<div class="exam-progress"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="exam-meta">' +
+      "<span>第 <strong>\u00a0" + (ex.index + 1) + "</strong> / " + n + " 题</span>" +
+      '<span class="tag">' + CATS[q.cat] + "</span>" +
+      '<span class="tag ghost">' + (q.type === "judge" ? "判断题" : "单选题") + "</span>" +
+      '<span style="margin-left:auto">已答 ' + answered + "/" + n + "</span>" +
+    "</div>" +
+    '<h2 class="q-stem">' + rich(q.stem) + "</h2>" +
+    '<div class="options" role="group" aria-label="选项">' + opts + "</div>" +
+    '<div class="exam-nav">' +
+      '<button type="button" class="btn ghost" data-act="prev"' + (ex.index === 0 ? " disabled" : "") + ">上一题</button>" +
+      '<button type="button" class="btn" data-act="next">' + (ex.index === n - 1 ? "交卷" : "下一题") + "</button>" +
+      (ex.index === n - 1 ? "" : '<button type="button" class="btn ghost submit" data-act="submit">交卷</button>') +
+    "</div>" +
+    '<details class="sheet-box"><summary>答题卡 · 已答 ' + answered + "/" + n + '</summary><div class="sheet-grid">' + sheet + "</div></details>";
+}
+function submitExam() {
+  const ex = state.exam;
+  if (!ex || ex.submitted) return;
+  const unanswered = ex.ids.filter(function (id) { return ex.answers[id] === undefined; }).length;
+  if (unanswered > 0 &&
+      !window.confirm("还有 " + unanswered + " 题未作答，未答将按答错计分。确定交卷吗？")) return;
+  let correct = 0;
+  const details = ex.ids.map(function (id) {
+    const q = QBYID[id];
+    const a = ex.answers[id];
+    const ok = a === q.answer;
+    if (ok) correct += 1;
+    else addWrong(id, a === undefined ? "" : a);
+    return { q: q, a: a, ok: ok };
+  });
+  ex.result = { correct: correct, details: details, score: Math.round(correct / ex.ids.length * 100) };
+  ex.submitted = true;
+  if (ex.mode === "mock") recordExam(ex.result.score);
+  renderExam();
+  window.scrollTo(0, 0);
+}
+function gradeOf(score) {
+  if (score >= 90) return { t: "优秀", d: "考点掌握牢固，保持手感，考前再刷一遍易混点即可。" };
+  if (score >= 75) return { t: "良好", d: "基础不错，把错题解析逐条看懂，重点补方向类考点。" };
+  if (score >= 60) return { t: "及格", d: "易混点还比较薄弱，建议先看补泻速查，再做一次。" };
+  return { t: "需加强", d: "先回考点速记与补泻速查打底，再挑战一次。" };
+}
+function resultHtml(ex) {
+  const r = ex.result;
+  const total = ex.ids.length;
+  const score = r.score;
+  const g = gradeOf(score);
+  const unanswered = ex.ids.filter(function (id) { return ex.answers[id] === undefined; }).length;
+  const wrongN = total - r.correct - unanswered;
+  const missed = total - r.correct;
+  const review = r.details.map(reviewItem).join("");
+  const title = ex.mode === "practice" ? "错题练习完成" : "本次模拟成绩";
+  const againLabel = ex.mode === "practice" ? "再练一次" : "再考一次";
+  return '<div class="panel">' +
+    '<div class="result-head">' +
+      '<div class="ring" style="--p:' + score + '"><div class="ring-inner"><strong>' + score + '</strong><span>分</span></div></div>' +
+      '<p class="score-title">' + title + " · " + g.t + "</p>" +
+      '<p class="score-sub">' + g.d + "</p>" +
+    "</div>" +
+    '<div class="result-stats">' +
+      "<div><strong>" + r.correct + "</strong><span>正确</span></div>" +
+      "<div><strong>" + wrongN + "</strong><span>错误</span></div>" +
+      "<div><strong>" + unanswered + "</strong><span>未答</span></div>" +
+    "</div>" +
+    (missed > 0 ? '<p class="hint">本次错题已收录，可到「错题本」集中练习。</p>' : "") +
+    '<div class="btn-row">' +
+      '<button type="button" class="btn" data-act="review">查看解析</button>' +
+      '<button type="button" class="btn ghost" data-act="again">' + againLabel + "</button>" +
+      '<button type="button" class="btn ghost" data-act="' + (ex.mode === "practice" ? "back-wrong" : "home") + '">' +
+        (ex.mode === "practice" ? "返回错题本" : "返回首页") + "</button>" +
+    "</div>" +
+  "</div>" +
+  '<div class="review" id="examReview"><h2 class="section-title">逐题解析</h2>' + review + "</div>" +
+  '<div class="footer">判断题解析中的「对 / 错」以题干表述为准。</div>';
+}
+function reviewItem(d, i) {
+  const q = d.q;
+  const a = d.a;
+  const opts = q.options.map(function (o, j) {
+    let cls = "";
+    if (j === q.answer) cls = " right";
+    else if (j === a) cls = " wrong";
+    return '<div class="rev-opt' + cls + '">' + String.fromCharCode(65 + j) + ". " + rich(o) + "</div>";
+  }).join("");
+  const your = a === undefined
+    ? "未作答"
+    : String.fromCharCode(65 + a) + ". " + rich(q.options[a]);
+  return '<div class="review-item">' +
+    '<div class="rev-head">' +
+      '<span class="rev-status ' + (d.ok ? "ok" : "no") + '">' + (d.ok ? "正确" : "错误") + "</span>" +
+      "<span>第 " + (i + 1) + " 题</span>" +
+      '<span class="tag">' + CATS[q.cat] + "</span>" +
+      '<span class="tag ghost">' + (q.type === "judge" ? "判断" : "单选") + "</span>" +
+    "</div>" +
+    '<div class="rev-stem">' + rich(q.stem) + "</div>" +
+    opts +
+    '<div class="rev-analysis"><b>你的答案：</b>' + your + "<br><b>解析：</b>" + rich(q.analysis) + "</div>" +
+  "</div>";
+}
+
+/* ================= 错题本 ================= */
+function renderWrong() {
+  const w = getWrong();
+  const ids = wrongIds().sort(function (a, b) { return (w.items[b].t || 0) - (w.items[a].t || 0); });
+  const view = document.getElementById("view-wrong");
+  if (!ids.length) {
+    view.innerHTML = '<div class="empty"><span class="empty-mark">净</span>错题本还是空的。<br>去模拟考试练一套，答错的题会自动收进来。</div>' +
+      '<div class="btn-row" style="justify-content:center"><button type="button" class="btn" data-nav="exam">去模拟考试</button></div>' +
+      '<div class="footer">错题会保留在你的浏览器中，可反复练习，也可随时清空。</div>';
+    return;
+  }
+  const list = ids.map(function (id, i) {
+    const q = QBYID[id];
+    const e = w.items[id];
+    const chosen = (e.c === "" || e.c === undefined || e.c === null) ? null : Number(e.c);
+    const opts = q.options.map(function (o, j) {
+      let cls = "";
+      if (j === q.answer) cls = " right";
+      else if (j === chosen) cls = " wrong";
+      return '<div class="rev-opt' + cls + '">' + String.fromCharCode(65 + j) + ". " + rich(o) + "</div>";
+    }).join("");
+    const your = chosen === null
+      ? "上次未作答"
+      : String.fromCharCode(65 + chosen) + ". " + rich(q.options[chosen]);
+    return '<details class="wrong-item">' +
+      '<summary class="wrong-summary">' +
+        '<span class="w-idx">' + (i + 1) + "</span>" +
+        '<span class="w-main">' +
+          '<span class="w-stem">' + rich(q.stem) + "</span>" +
+          '<span class="w-meta">' +
+            '<span class="tag">' + CATS[q.cat] + "</span>" +
+            "<span>错 " + e.n + " 次</span><span>" + fmtTime(e.t) + "</span>" +
+          "</span>" +
+        "</span>" +
+      "</summary>" +
+      '<div class="wrong-body">' +
+        '<div class="field"><span class="field-label">正确答案</span><p>' +
+          String.fromCharCode(65 + q.answer) + ". " + rich(q.options[q.answer]) + "</p></div>" +
+        '<div class="field"><span class="field-label">上次作答</span><p>' + your + "</p></div>" +
+        '<div class="rev-analysis"><b>解析：</b>' + rich(q.analysis) + "</div>" +
+        '<div class="wrong-actions"><button type="button" class="btn ghost small" data-remove="' + q.id + '">移出错题本</button></div>' +
+      "</div></details>";
+  }).join("");
+  view.innerHTML =
+    '<div class="wrong-toolbar">' +
+      '<button type="button" class="btn" data-wrong="practice">练习错题（' + ids.length + "）</button>" +
+      '<button type="button" class="btn ghost" data-wrong="clear">清空</button>' +
+    "</div>" +
+    '<p class="section-sub">共 ' + ids.length + ' 道，按最近错误时间排序；点击题目查看答案与解析。</p>' +
+    list +
+    '<div class="footer">答对后仍会保留，确认掌握可点「移出错题本」。</div>';
+}
+
+/* ================= 操作口诀 ================= */
+function renderTips() {
+  const cards = MNEMONICS.map(function (m) {
+    return '<article class="mnemonic">' +
+      '<h2 class="mn-title">' + m.title + "</h2>" +
+      '<p class="mn-lines">' + m.lines + "</p>" +
+      '<p class="mn-explain"><b>释义：</b>' + rich(m.explain) + "</p>" +
+    "</article>";
+  }).join("");
+  document.getElementById("view-tips").innerHTML =
+    '<p class="section-sub" style="margin-top:14px">先背口诀，再回「补泻速查」对照，考场不容易混。</p>' +
+    cards +
+    '<div class="footer">口诀为教材与课堂常用记忆句，理解含义比死记更重要。</div>';
+}
+
+/* ================= 考试动作 ================= */
+function answerQuestion(i) {
+  const ex = state.exam;
+  if (!ex || ex.submitted) return;
+  ex.answers[ex.ids[ex.index]] = i;
+  renderExam();
+}
+function handleExamAction(act) {
+  const ex = state.exam;
+  if (act === "start") { startExam("mock", drawQuestionIds()); return; }
+  if (!ex) return;
+  if (act === "prev") {
+    if (ex.index > 0) { ex.index -= 1; renderExam(); window.scrollTo(0, 0); }
+    return;
+  }
+  if (act === "next") {
+    if (ex.index < ex.ids.length - 1) { ex.index += 1; renderExam(); window.scrollTo(0, 0); }
+    else submitExam();
+    return;
+  }
+  if (act === "submit") { submitExam(); return; }
+  if (act === "review") {
+    const el = document.getElementById("examReview");
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" });
+    return;
+  }
+  if (act === "again") {
+    if (ex.mode === "practice") startPractice();
+    else startExam("mock", drawQuestionIds());
+    return;
+  }
+  if (act === "home") { state.exam = null; navigate("home"); return; }
+  if (act === "back-wrong") { state.exam = null; navigate("wrong"); return; }
+}
+function startPractice() {
+  const ids = shuffle(wrongIds()).slice(0, 20);
+  if (!ids.length) { showToast("暂无错题"); return; }
+  startExam("practice", ids);
+  navigate("exam");
+}
+function handleWrongAction(act) {
+  if (act === "practice") { startPractice(); return; }
+  if (act === "clear") {
+    if (!window.confirm("确定清空全部错题吗？清空后无法恢复。")) return;
+    clearWrong();
+    renderWrong();
+    showToast("错题本已清空");
+  }
+}
+
+/* ================= 事件绑定 ================= */
+function onViewClick(e) {
+  const target = e.target;
+  if (!target || !target.closest) return;
+  const modelJump = target.closest("[data-model-jump]");
+  if (modelJump) { focusModelView(modelJump.getAttribute("data-model-jump")); return; }
+  const pointBtn = target.closest("[data-open-point]");
+  if (pointBtn) { openAtlasPoint(pointBtn.getAttribute("data-open-point")); return; }
+  const formulaBtn = target.closest("[data-open-formula]");
+  if (formulaBtn) { openFormula(formulaBtn.getAttribute("data-open-formula")); return; }
+  const viewBtn = target.closest("[data-open-view]");
+  if (viewBtn) { openModelView(viewBtn.getAttribute("data-open-view")); return; }
+  const nav = target.closest("[data-nav]");
+  if (nav) { navigate(nav.getAttribute("data-nav")); return; }
+  const jump = target.closest("[data-jump]");
+  if (jump) {
+    const el = document.getElementById(jump.getAttribute("data-jump"));
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "smooth" });
+    return;
+  }
+  const group = target.closest("[data-group]");
+  if (group) {
+    const id = group.getAttribute("data-group");
+    if (state.atlasOpenGroups.has(id)) state.atlasOpenGroups.delete(id);
+    else state.atlasOpenGroups.add(id);
+    renderAtlasBody();
+    return;
+  }
+  const point = target.closest("[data-point]");
+  if (point) {
+    const id = point.getAttribute("data-point");
+    if (state.atlasQuery.trim()) {
+      if (state.atlasSearchClosed.has(id)) state.atlasSearchClosed.delete(id);
+      else state.atlasSearchClosed.add(id);
+    } else {
+      if (state.atlasOpenPoints.has(id)) state.atlasOpenPoints.delete(id);
+      else state.atlasOpenPoints.add(id);
+    }
+    renderAtlasBody();
+    return;
+  }
+  const goto = target.closest("[data-goto]");
+  if (goto && state.exam) {
+    state.exam.index = parseInt(goto.getAttribute("data-goto"), 10) || 0;
+    renderExam();
+    window.scrollTo(0, 0);
+    return;
+  }
+  const opt = target.closest("[data-opt]");
+  if (opt) { answerQuestion(parseInt(opt.getAttribute("data-opt"), 10)); return; }
+  const act = target.closest("[data-act]");
+  if (act) { handleExamAction(act.getAttribute("data-act")); return; }
+  const wrongAct = target.closest("[data-wrong]");
+  if (wrongAct) { handleWrongAction(wrongAct.getAttribute("data-wrong")); return; }
+  const rm = target.closest("[data-remove]");
+  if (rm) {
+    removeWrong(rm.getAttribute("data-remove"));
+    renderWrong();
+    showToast("已移出错题本");
+  }
+}
+function onViewInput(e) {
+  if (e.target && e.target.id === "atlasSearch") {
+    state.atlasQuery = e.target.value || "";
+    state.atlasSearchClosed = new Set();
+    renderAtlasBody();
+    return;
+  }
+  if (e.target && e.target.id === "globalSearch") {
+    state.globalQuery = e.target.value || "";
+    renderGlobalResults();
+    return;
+  }
+  if (e.target && e.target.id === "modelSearch") {
+    state.modelQuery = e.target.value || "";
+    renderModelBody();
+    return;
+  }
+  if (e.target && e.target.id === "formulaSearch") {
+    state.formulaQuery = e.target.value || "";
+    renderFormulaBody();
+  }
+}
+function init() {
+  checkStorage();
+  document.getElementById("backBtn").addEventListener("click", function () { navigate("home"); });
+  document.getElementById("views").addEventListener("click", onViewClick);
+  document.getElementById("views").addEventListener("input", onViewInput);
+  window.addEventListener("hashchange", onHashChange);
+  if (!location.hash) {
+    try { location.replace("#/home"); } catch (e) { /* ignore */ }
+  }
+  state.route = routeFromHash();
+  renderRoute();
+  if (!storageOK) showToast("本地存储不可用，错题与成绩刷新后会丢失");
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
